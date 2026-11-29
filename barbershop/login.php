@@ -6,8 +6,7 @@ if(isset($_POST['vardas']) && isset($_POST['slaptazodis'])){
     $vardas = $_POST['vardas'];
     $slaptazodis = $_POST['slaptazodis'];
 
-	if($vardas == "admin" && $slaptazodis == "1234"){
-        session_regenerate_id(true);
+    if($vardas == "admin" && $slaptazodis == "1234"){
         $_SESSION['loggedin'] = true;
 
         header("Location: admin.php");
