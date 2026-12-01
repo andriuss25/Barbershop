@@ -1,11 +1,10 @@
 name: Centralized PHP Security Test
 
-on:
-  workflow_dispatch:
+on: [push, pull_request, workflow_dispatch]
 
 permissions:
   contents: read
 
 jobs:
   security:
-    uses: andriuss25/php-sast-automation/.github/workflows/security.yml@main
+    uses: andriuss25/php-sast-automation/.github/workflows/security.yml@7bd44e4c945b048f668a02d48b1718ecc0a820ce # v1.0.0
