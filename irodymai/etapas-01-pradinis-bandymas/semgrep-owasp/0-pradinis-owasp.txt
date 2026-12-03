@@ -1,0 +1,180 @@
+                    
+                    
+┌──────────────────┐
+│ 28 Code Findings │
+└──────────────────┘
+                                  
+    .github/workflows/security.yml
+    ❯❱ yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
+          ❰❰ Blocking ❱❱
+          GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently   
+          repointed by the action owner, enabling supply-chain attacks — as seen in the trivy-action and kics-
+          github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: 
+          actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.                                         
+          Details: https://sg.run/2LgAL                                                                       
+                                                                                                              
+           21┆ - uses: actions/checkout@v4
+            ⋮┆----------------------------------------
+           28┆ uses: actions/upload-artifact@v4
+                        
+    barbershop/admin.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          ❰❰ Blocking ❱❱
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities(isset($_GET['data_nuo']) ? $_GET['data_nuo'] : '');
+           84┆ <input type="date" name="data_nuo" value="<?php echo isset($_GET['data_nuo']) ?
+               $_GET['data_nuo'] : ''; ?>">                                                   
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities(isset($_GET['data_iki']) ? $_GET['data_iki'] : '');
+           85┆ <input type="date" name="data_iki" value="<?php echo isset($_GET['data_iki']) ?
+               $_GET['data_iki'] : ''; ?>">                                                   
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities("<td>".$row['data']."</td>");
+          171┆ echo "<td>".$row['data']."</td>";
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities("<td>".$row['laikas']."</td>");
+          172┆ echo "<td>".$row['laikas']."</td>";
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities("<td>".$row['klientas']."</td>");
+          173┆ echo "<td>".$row['klientas']."</td>";
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities("<td>".$row['paslauga']."</td>");
+          174┆ echo "<td>".$row['paslauga']."</td>";
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities("<td>".$row['meistras']."</td>");
+          175┆ echo "<td>".$row['meistras']."</td>";
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities("<td>".$row['kaina']." €</td>");
+          176┆ echo "<td>".$row['kaina']." €</td>";
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities("<td> <a href='edit.php?id=".$row['id']."' class='btn-action'>Edit</a> <a
+              href='delete.php?id=".$row['id']."' class='btn-action'>Delete</a> </td>");                            
+          177┆ echo "<td>
+          178┆    <a href='edit.php?id=".$row['id']."' class='btn-action'>Edit</a>
+          179┆    <a href='delete.php?id=".$row['id']."' class='btn-action'>Delete</a>
+          180┆    </td>";
+                       
+    barbershop/edit.php
+   ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+          ❰❰ Blocking ❱❱
+          User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+          strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+          strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+          data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+          label) VALUES (?, ?)");`) or a safe library.                                                        
+          Details: https://sg.run/lZYG                                                                        
+                                                                                                              
+           19┆ mysqli_query($conn,"
+           20┆ UPDATE klientai
+           21┆ SET vardas='$vardas', telefonas='$telefonas', email='$email'
+           22┆ WHERE id='$klientas_id' ");
+            ⋮┆----------------------------------------
+           24┆ mysqli_query($conn,"
+           25┆ UPDATE registracijos
+           26┆ SET paslauga_id='$paslauga',
+           27┆    meistras_id='$meistras',
+           28┆    data='$data',
+           29┆    laikas_id='$laikas'
+           30┆ WHERE id='$id' ");
+            ⋮┆----------------------------------------
+           39┆ $q = mysqli_query($conn,"
+           40┆ SELECT registracijos.*, klientai.vardas, klientai.telefonas, klientai.email
+           41┆ FROM registracijos
+           42┆ LEFT JOIN klientai ON registracijos.klientas_id = klientai.id
+           43┆ WHERE registracijos.id='$id' ");
+   
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          ❰❰ Blocking ❱❱
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities($row['id']);
+           64┆ <input type="hidden" name="id" value="<?php echo $row['id']; ?>">
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row['klientas_id']);
+           65┆ <input type="hidden" name="klientas_id" value="<?php echo $row['klientas_id']; ?>">
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row['vardas']);
+           68┆ <input type="text" name="vardas" value="<?php echo $row['vardas']; ?>">
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row['telefonas']);
+           71┆ <input type="text" name="telefonas" value="<?php echo $row['telefonas']; ?>">
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row['email']);
+           74┆ <input type="email" name="email" value="<?php echo $row['email']; ?>">
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($row['data']);
+           99┆ <input type="date" name="data" value="<?php echo $row['data']; ?>">
+                              
+    barbershop/pagrindinis.php
+   ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+          ❰❰ Blocking ❱❱
+          User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+          strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+          strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+          data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+          label) VALUES (?, ?)");`) or a safe library.                                                        
+          Details: https://sg.run/lZYG                                                                        
+                                                                                                              
+           17┆ $sql="SELECT * FROM registracijos
+           18┆ WHERE data='$data'
+           19┆ AND laikas_id='$laikas'
+           20┆ AND meistras_id='$meistras'";
+            ⋮┆----------------------------------------
+           29┆ $sql = "INSERT INTO klientai (vardas, telefonas, email)
+           30┆ VALUES ('$vardas','$telefonas','$email')";
+            ⋮┆----------------------------------------
+           36┆ $sql2 = "INSERT INTO registracijos
+           37┆ (paslauga_id, meistras_id, klientas_id, data, laikas_id)
+           38┆ VALUES ('$paslauga','$meistras','$klientas_id','$data','$laikas')";
+            ⋮┆----------------------------------------
+          302┆ $sql="SELECT meistrai.*
+          303┆ FROM meistrai
+          304┆ JOIN paslauga_meistras
+          305┆ ON meistrai.id = paslauga_meistras.meistras_id
+          306┆ WHERE paslauga_meistras.paslauga_id='$paslauga'";
+   
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          ❰❰ Blocking ❱❱
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities("<option value='".$row['id']."' $selected>".$row['vardas']."</option>");
+          321┆ echo "<option value='".$row['id']."' $selected>".$row['vardas']."</option>";
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities($_POST['data']);
+          329┆ <input type="date" name="data" value="<?php if(isset($_POST['data'])) echo $_POST['data'];
+               ?>" onchange="this.form.submit()" required>                                               
+   
+   ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+          ❰❰ Blocking ❱❱
+          User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+          strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+          strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+          data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+          label) VALUES (?, ?)");`) or a safe library.                                                        
+          Details: https://sg.run/lZYG                                                                        
+                                                                                                              
+          342┆ $sql="SELECT *
+          343┆ FROM laikai
+          344┆ WHERE id NOT IN
+          345┆ (
+          346┆ SELECT laikas_id
+          347┆ FROM registracijos
+          348┆ WHERE meistras_id='$meistras'
+          349┆ AND data='$data'
+          350┆ )";
+   
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          ❰❰ Blocking ❱❱
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities("<option value='".$row['id']."'>".$row['laikas']."</option>");
+          355┆ echo "<option value='".$row['id']."'>".$row['laikas']."</option>";

@@ -1,0 +1,45 @@
+                   
+                   
+┌─────────────────┐
+│ 9 Code Findings │
+└─────────────────┘
+                        
+    barbershop/admin.php
+   ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+          ❰❰ Blocking ❱❱
+          `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+          showing data to users.                                                                             
+          Details: https://sg.run/Bqqb                                                                       
+                                                                                                             
+           ▶▶┆ Autofix ▶ echo htmlentities(isset($_GET['data_nuo']) ? $_GET['data_nuo'] : '');
+           84┆ <input type="date" name="data_nuo" value="<?php echo isset($_GET['data_nuo']) ?
+               $_GET['data_nuo'] : ''; ?>">                                                   
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities(isset($_GET['data_iki']) ? $_GET['data_iki'] : '');
+           85┆ <input type="date" name="data_iki" value="<?php echo isset($_GET['data_iki']) ?
+               $_GET['data_iki'] : ''; ?>">                                                   
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities("<td>".$row['data']."</td>");
+          171┆ echo "<td>".$row['data']."</td>";
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities("<td>".$row['laikas']."</td>");
+          172┆ echo "<td>".$row['laikas']."</td>";
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities("<td>".$row['klientas']."</td>");
+          173┆ echo "<td>".$row['klientas']."</td>";
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities("<td>".$row['paslauga']."</td>");
+          174┆ echo "<td>".$row['paslauga']."</td>";
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities("<td>".$row['meistras']."</td>");
+          175┆ echo "<td>".$row['meistras']."</td>";
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities("<td>".$row['kaina']." €</td>");
+          176┆ echo "<td>".$row['kaina']." €</td>";
+            ⋮┆----------------------------------------
+           ▶▶┆ Autofix ▶ echo htmlentities("<td> <a href='edit.php?id=".$row['id']."' class='btn-action'>Edit</a> <a
+              href='delete.php?id=".$row['id']."' class='btn-action'>Delete</a> </td>");                            
+          177┆ echo "<td>
+          178┆    <a href='edit.php?id=".$row['id']."' class='btn-action'>Edit</a>
+          179┆    <a href='delete.php?id=".$row['id']."' class='btn-action'>Delete</a>
+          180┆    </td>";

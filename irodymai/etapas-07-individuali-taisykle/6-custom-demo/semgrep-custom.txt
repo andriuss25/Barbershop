@@ -1,0 +1,22 @@
+                   
+                   
+┌─────────────────┐
+│ 5 Code Findings │
+└─────────────────┘
+                      
+    demo/admin_old.php
+   ❯❯❱ semgrep.custom-request-data-in-sql-condition
+          ❰❰ Blocking ❱❱
+          Naudotojo duomenys ($_GET/$_POST) jungiami į SQL sąlygą be parametrizavimo. Naudokite paruoštas
+          užklausas su parametrais (?).                                                                  
+                                                                                                         
+          127┆ $where[] = "registracijos.meistras_id='".$_GET['meistras']."'";
+            ⋮┆----------------------------------------
+          131┆ $where[] = "registracijos.paslauga_id='".$_GET['paslauga']."'";
+            ⋮┆----------------------------------------
+          135┆ $where[] = "registracijos.data >= '".$_GET['data_nuo']."'";
+            ⋮┆----------------------------------------
+          139┆ $where[] = "registracijos.data <= '".$_GET['data_iki']."'";
+            ⋮┆----------------------------------------
+          143┆ $kl = $_GET['klientas'];
+          144┆ $where[] = "klientai.vardas LIKE '%".$kl."%'";
