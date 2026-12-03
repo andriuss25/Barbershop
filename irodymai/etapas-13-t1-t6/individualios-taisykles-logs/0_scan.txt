@@ -1,0 +1,371 @@
+﻿2026-11-29T10:06:35.7847218Z Current runner version: '2.338.2'
+2026-11-29T10:06:35.7874626Z ##[group]Runner Image Provisioner
+2026-11-29T10:06:35.7875701Z Hosted Compute Agent
+2026-11-29T10:06:35.7876358Z Version: 20261111.635
+2026-11-29T10:06:35.7877058Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-29T10:06:35.7877839Z Build Date: 2026-11-11T01:49:01Z
+2026-11-29T10:06:35.7878542Z Worker ID: {d384fdb5-3f7a-4636-9916-d79e6e1d1f84}
+2026-11-29T10:06:35.7879311Z Region: eastus
+2026-11-29T10:06:35.7879927Z Cloud: Azure
+2026-11-29T10:06:35.7880515Z ##[endgroup]
+2026-11-29T10:06:35.7882790Z ##[group]Operating System
+2026-11-29T10:06:35.7883540Z Ubuntu
+2026-11-29T10:06:35.7884218Z 26.04.1
+2026-11-29T10:06:35.7884835Z LTS
+2026-11-29T10:06:35.7885430Z ##[endgroup]
+2026-11-29T10:06:35.7886018Z ##[group]Runner Image
+2026-11-29T10:06:35.7886631Z Image: ubuntu-26.04
+2026-11-29T10:06:35.7887358Z Version: 20261122.9.1
+2026-11-29T10:06:35.7889038Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-29T10:06:35.7890808Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-29T10:06:35.7892312Z ##[endgroup]
+2026-11-29T10:06:35.7893619Z ##[group]GITHUB_TOKEN Permissions
+2026-11-29T10:06:35.7896001Z Contents: read
+2026-11-29T10:06:35.7896653Z Metadata: read
+2026-11-29T10:06:35.7897411Z Packages: read
+2026-11-29T10:06:35.7898028Z ##[endgroup]
+2026-11-29T10:06:35.7900266Z Secret source: Actions
+2026-11-29T10:06:35.7901681Z Cache mode: write
+2026-11-29T10:06:35.7902698Z Prepare workflow directory
+2026-11-29T10:06:35.8319184Z Prepare all required actions
+2026-11-29T10:06:35.8371925Z Getting action download info
+2026-11-29T10:06:36.0012348Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-11-29T10:06:36.1144428Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-29T10:06:36.3301783Z Complete job name: scan
+2026-11-29T10:06:36.3946981Z ##[group]Checking docker version
+2026-11-29T10:06:36.3961791Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-11-29T10:06:36.5107715Z '1.54'
+2026-11-29T10:06:36.5124473Z Docker daemon API version: '1.54'
+2026-11-29T10:06:36.5125326Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-11-29T10:06:36.5317898Z '1.54'
+2026-11-29T10:06:36.5336773Z Docker client API version: '1.54'
+2026-11-29T10:06:36.5342889Z ##[endgroup]
+2026-11-29T10:06:36.5346455Z ##[group]Clean up resources from previous jobs
+2026-11-29T10:06:36.5352377Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=ab1fa6"
+2026-11-29T10:06:36.5552142Z ##[command]/usr/bin/docker network prune --force --filter "label=ab1fa6"
+2026-11-29T10:06:36.5725600Z ##[endgroup]
+2026-11-29T10:06:36.5726247Z ##[group]Create local container network
+2026-11-29T10:06:36.5737375Z ##[command]/usr/bin/docker network create --label ab1fa6 github_network_6b5757d9c49f4e61b98eba3207f6fb8f
+2026-11-29T10:06:36.6208312Z f7df7b7b2edf698ee06941e9e482d40229865063ace0e176637c7d4713c9de2a
+2026-11-29T10:06:36.6232928Z ##[endgroup]
+2026-11-29T10:06:36.6256582Z ##[group]Starting job container
+2026-11-29T10:06:36.6278868Z ##[command]/usr/bin/docker pull semgrep/semgrep:1.185.0
+2026-11-29T10:06:36.8610935Z 1.185.0: Pulling from semgrep/semgrep
+2026-11-29T10:06:37.0481085Z 74c614fb2c68: Pulling fs layer
+2026-11-29T10:06:37.0482578Z 9100a74911f1: Pulling fs layer
+2026-11-29T10:06:37.0483725Z 5560669b4c6a: Pulling fs layer
+2026-11-29T10:06:37.0484413Z c5baf01396a6: Pulling fs layer
+2026-11-29T10:06:37.0484958Z 033e01edd299: Pulling fs layer
+2026-11-29T10:06:37.0485606Z 16b4c1519c4d: Pulling fs layer
+2026-11-29T10:06:37.0486207Z 064b572cae2e: Pulling fs layer
+2026-11-29T10:06:37.0486747Z 7f530ddd219f: Pulling fs layer
+2026-11-29T10:06:37.0487561Z ea07437044c8: Pulling fs layer
+2026-11-29T10:06:37.0488495Z ebc62adf3c5e: Pulling fs layer
+2026-11-29T10:06:37.0489835Z 8cba05314f78: Pulling fs layer
+2026-11-29T10:06:37.0490615Z bd9ddc54bea9: Pulling fs layer
+2026-11-29T10:06:37.0491787Z 0ae0aea2906c: Pulling fs layer
+2026-11-29T10:06:37.0492754Z b4902c325dc8: Pulling fs layer
+2026-11-29T10:06:37.1478945Z 5d17639ecd0d: Pulling fs layer
+2026-11-29T10:06:37.1480920Z 8cba05314f78: Download complete
+2026-11-29T10:06:37.1495952Z ebc62adf3c5e: Download complete
+2026-11-29T10:06:37.1507020Z 033e01edd299: Download complete
+2026-11-29T10:06:37.1508073Z 5560669b4c6a: Download complete
+2026-11-29T10:06:37.1585228Z bd9ddc54bea9: Download complete
+2026-11-29T10:06:37.1649352Z 7f530ddd219f: Download complete
+2026-11-29T10:06:37.1683231Z 5d17639ecd0d: Download complete
+2026-11-29T10:06:37.1690572Z bb530dd2ded0: Download complete
+2026-11-29T10:06:37.1700363Z 74c614fb2c68: Download complete
+2026-11-29T10:06:37.1710970Z 9100a74911f1: Download complete
+2026-11-29T10:06:37.1714428Z c5baf01396a6: Download complete
+2026-11-29T10:06:37.1734821Z 16b4c1519c4d: Download complete
+2026-11-29T10:06:37.2465864Z ea07437044c8: Download complete
+2026-11-29T10:06:37.3650827Z 74c614fb2c68: Pull complete
+2026-11-29T10:06:37.4472244Z b4902c325dc8: Download complete
+2026-11-29T10:06:37.4550888Z 033e01edd299: Pull complete
+2026-11-29T10:06:38.4460540Z 064b572cae2e: Download complete
+2026-11-29T10:06:38.9460196Z 0ae0aea2906c: Download complete
+2026-11-29T10:06:38.9606763Z b4902c325dc8: Pull complete
+2026-11-29T10:06:39.0482974Z ebc62adf3c5e: Pull complete
+2026-11-29T10:06:39.0520522Z bd9ddc54bea9: Pull complete
+2026-11-29T10:06:39.0576692Z c5baf01396a6: Pull complete
+2026-11-29T10:06:39.4562448Z 064b572cae2e: Pull complete
+2026-11-29T10:06:42.9565915Z 0ae0aea2906c: Pull complete
+2026-11-29T10:06:43.0313283Z 8cba05314f78: Pull complete
+2026-11-29T10:06:43.0324701Z 5560669b4c6a: Pull complete
+2026-11-29T10:06:43.0357137Z 7f530ddd219f: Pull complete
+2026-11-29T10:06:43.0390854Z 5d17639ecd0d: Pull complete
+2026-11-29T10:06:43.0406768Z 9100a74911f1: Pull complete
+2026-11-29T10:06:43.0419547Z 16b4c1519c4d: Pull complete
+2026-11-29T10:06:43.0429859Z ea07437044c8: Pull complete
+2026-11-29T10:06:43.0430915Z Digest: sha256:67518c174185a2043fdbed16c70631b79209499b3671178e7194379b48295a0d
+2026-11-29T10:06:43.0432085Z Status: Downloaded newer image for semgrep/semgrep:1.185.0
+2026-11-29T10:06:43.0437346Z docker.io/semgrep/semgrep:1.185.0
+2026-11-29T10:06:43.0566678Z ##[command]/usr/bin/docker create --name a1851d6fc90d4e2d8875a8801ba5e3e4_semgrepsemgrep11850_075b54 --label ab1fa6 --workdir /__w/Barbershop/Barbershop --network github_network_6b5757d9c49f4e61b98eba3207f6fb8f  -e "HOME=/github/home" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work":"/__w" -v "/home/runner/actions-runner/cached/2.338.2/externals":"/__e":ro -v "/home/runner/work/_temp":"/__w/_temp" -v "/home/runner/work/_actions":"/__w/_actions" -v "/opt/hostedtoolcache":"/__t" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" --entrypoint "tail" semgrep/semgrep:1.185.0 "-f" "/dev/null"
+2026-11-29T10:06:45.8236948Z 6ba81e54dac602c2d455bdea208ff8fa01c0c5712b68ba79275206866db621d0
+2026-11-29T10:06:45.8266238Z ##[command]/usr/bin/docker start 6ba81e54dac602c2d455bdea208ff8fa01c0c5712b68ba79275206866db621d0
+2026-11-29T10:06:46.0532884Z 6ba81e54dac602c2d455bdea208ff8fa01c0c5712b68ba79275206866db621d0
+2026-11-29T10:06:46.0558171Z ##[command]/usr/bin/docker ps --all --filter id=6ba81e54dac602c2d455bdea208ff8fa01c0c5712b68ba79275206866db621d0 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-11-29T10:06:46.0820327Z 6ba81e54dac602c2d455bdea208ff8fa01c0c5712b68ba79275206866db621d0 Up Less than a second
+2026-11-29T10:06:46.0845269Z ##[command]/usr/bin/docker inspect --format "{{range .Config.Env}}{{println .}}{{end}}" 6ba81e54dac602c2d455bdea208ff8fa01c0c5712b68ba79275206866db621d0
+2026-11-29T10:06:46.0997597Z HOME=/github/home
+2026-11-29T10:06:46.0998150Z GITHUB_ACTIONS=true
+2026-11-29T10:06:46.0998570Z CI=true
+2026-11-29T10:06:46.0999671Z PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026-11-29T10:06:46.1000285Z SEMGREP_IN_DOCKER=1
+2026-11-29T10:06:46.1000665Z SEMGREP_USER_AGENT_APPEND=Docker
+2026-11-29T10:06:46.1001148Z PYTHONIOENCODING=utf8
+2026-11-29T10:06:46.1001731Z PYTHONUNBUFFERED=1
+2026-11-29T10:06:46.1003332Z DOCKER_OTEL_RESOURCE_ATTRIBUTES=vcs.ref.head.name=release-1.185.0,vcs.ref.head.revision=7c70dec497cb019540fbbf3553f639b52513273c,vcs.repository.url.full=github.com/semgrep/semgrep-proprietary,docker.base_image=alpine:3.23
+2026-11-29T10:06:46.1005101Z DD_SERVICE=semgrep-core
+2026-11-29T10:06:46.1005529Z TSAN_OPTIONS=exitcode=0 report_signal_unsafe=0
+2026-11-29T10:06:46.1027287Z ##[endgroup]
+2026-11-29T10:06:46.1037485Z ##[group]Waiting for all services to be ready
+2026-11-29T10:06:46.1039275Z ##[endgroup]
+2026-11-29T10:06:46.1345825Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-11-29T10:06:46.1346572Z with:
+2026-11-29T10:06:46.1346800Z   repository: andriuss25/Barbershop
+2026-11-29T10:06:46.1349411Z   token: ***
+2026-11-29T10:06:46.1349622Z   ssh-strict: true
+2026-11-29T10:06:46.1349823Z   ssh-user: git
+2026-11-29T10:06:46.1350041Z   persist-credentials: true
+2026-11-29T10:06:46.1350275Z   clean: true
+2026-11-29T10:06:46.1350500Z   sparse-checkout-cone-mode: true
+2026-11-29T10:06:46.1350753Z   fetch-depth: 1
+2026-11-29T10:06:46.1350955Z   fetch-tags: false
+2026-11-29T10:06:46.1351165Z   show-progress: true
+2026-11-29T10:06:46.1351565Z   lfs: false
+2026-11-29T10:06:46.1351770Z   submodules: false
+2026-11-29T10:06:46.1351980Z   set-safe-directory: true
+2026-11-29T10:06:46.1352553Z ##[endgroup]
+2026-11-29T10:06:46.1418474Z ##[command]/usr/bin/docker exec  6ba81e54dac602c2d455bdea208ff8fa01c0c5712b68ba79275206866db621d0 sh -c "cat /etc/*release | grep ^ID"
+2026-11-29T10:06:52.8524532Z Syncing repository: andriuss25/Barbershop
+2026-11-29T10:06:52.8526369Z ##[group]Getting Git version info
+2026-11-29T10:06:52.8526944Z Working directory is '/__w/Barbershop/Barbershop'
+2026-11-29T10:06:52.8527846Z [command]/usr/bin/git version
+2026-11-29T10:06:52.8659626Z git version 2.52.0
+2026-11-29T10:06:52.8694150Z ##[endgroup]
+2026-11-29T10:06:52.8700914Z Temporarily overriding HOME='/__w/_temp/7d8a0939-9053-48e0-9f56-019b179fb852' before making global git config changes
+2026-11-29T10:06:52.8702983Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T10:06:52.8724454Z [command]/usr/bin/git config --global --add safe.directory /__w/Barbershop/Barbershop
+2026-11-29T10:06:52.8753736Z Deleting the contents of '/__w/Barbershop/Barbershop'
+2026-11-29T10:06:52.8758441Z ##[group]Initializing the repository
+2026-11-29T10:06:52.8764937Z [command]/usr/bin/git init /__w/Barbershop/Barbershop
+2026-11-29T10:06:52.8821200Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T10:06:52.8822649Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T10:06:52.8823224Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T10:06:52.8823645Z hint: call:
+2026-11-29T10:06:52.8823831Z hint:
+2026-11-29T10:06:52.8824146Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T10:06:52.8824457Z hint:
+2026-11-29T10:06:52.8824762Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T10:06:52.8825276Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T10:06:52.8825654Z hint:
+2026-11-29T10:06:52.8825968Z hint: 	git branch -m <name>
+2026-11-29T10:06:52.8826402Z hint:
+2026-11-29T10:06:52.8827027Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T10:06:52.8827918Z Initialized empty Git repository in /__w/Barbershop/Barbershop/.git/
+2026-11-29T10:06:52.9107915Z [command]/usr/bin/git remote add origin https://github.com/andriuss25/Barbershop
+2026-11-29T10:06:52.9191586Z ##[endgroup]
+2026-11-29T10:06:52.9192094Z ##[group]Disabling automatic garbage collection
+2026-11-29T10:06:52.9277110Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-29T10:06:52.9666253Z ##[endgroup]
+2026-11-29T10:06:52.9667016Z ##[group]Setting up auth
+2026-11-29T10:06:52.9676745Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T10:06:52.9715458Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T10:06:52.9939480Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T10:06:52.9984643Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T10:06:53.0241785Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T10:06:53.0300193Z ##[endgroup]
+2026-11-29T10:06:53.0301492Z ##[group]Fetching the repository
+2026-11-29T10:06:53.0317149Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9fda67902913692c54ff208b5362274561b7394b:refs/remotes/origin/semgrep-rule-tests
+2026-11-29T10:06:53.3694608Z From https://github.com/andriuss25/Barbershop
+2026-11-29T10:06:53.3695255Z  * [new ref]         9fda67902913692c54ff208b5362274561b7394b -> origin/semgrep-rule-tests
+2026-11-29T10:06:53.3716607Z ##[endgroup]
+2026-11-29T10:06:53.3717171Z ##[group]Determining the checkout info
+2026-11-29T10:06:53.3720547Z ##[endgroup]
+2026-11-29T10:06:53.3728697Z [command]/usr/bin/git sparse-checkout disable
+2026-11-29T10:06:53.3785416Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T10:06:53.3831700Z ##[group]Checking out the ref
+2026-11-29T10:06:53.3837809Z [command]/usr/bin/git checkout --progress --force -B semgrep-rule-tests refs/remotes/origin/semgrep-rule-tests
+2026-11-29T10:06:53.4016970Z branch 'semgrep-rule-tests' set up to track 'origin/semgrep-rule-tests'.
+2026-11-29T10:06:53.4019552Z Switched to a new branch 'semgrep-rule-tests'
+2026-11-29T10:06:53.4029217Z ##[endgroup]
+2026-11-29T10:06:53.4081978Z [command]/usr/bin/git log -1 --format=%H
+2026-11-29T10:06:53.4119371Z 9fda67902913692c54ff208b5362274561b7394b
+2026-11-29T10:06:53.4517056Z ##[group]Run semgrep --version
+2026-11-29T10:06:53.4517415Z [36;1msemgrep --version[0m
+2026-11-29T10:06:53.4520677Z shell: sh -e {0}
+2026-11-29T10:06:53.4520904Z ##[endgroup]
+2026-11-29T10:06:55.2983018Z 1.185.0
+2026-11-29T10:06:55.5770359Z ##[group]Run semgrep scan --config p/php --severity ERROR --text-output semgrep-php.txt --json-output semgrep-php.json --error .
+2026-11-29T10:06:55.5771635Z [36;1msemgrep scan --config p/php --severity ERROR --text-output semgrep-php.txt --json-output semgrep-php.json --error .[0m
+2026-11-29T10:06:55.5772382Z shell: sh -e {0}
+2026-11-29T10:06:55.5772594Z ##[endgroup]
+2026-11-29T10:06:57.8006521Z                
+2026-11-29T10:06:57.8006825Z                
+2026-11-29T10:06:57.8007294Z ┌─────────────┐
+2026-11-29T10:06:57.8007547Z │ Scan Status │
+2026-11-29T10:06:57.8007796Z └─────────────┘
+2026-11-29T10:06:57.8013756Z   Scanning 19 files tracked by git with 10 Code rules:
+2026-11-29T10:06:57.8018612Z   Scanning 13 files with 10 php rules.
+2026-11-29T10:06:58.1821467Z                 
+2026-11-29T10:06:58.1821903Z                 
+2026-11-29T10:06:58.1822483Z ┌──────────────┐
+2026-11-29T10:06:58.1822852Z │ Scan Summary │
+2026-11-29T10:06:58.1823222Z └──────────────┘
+2026-11-29T10:06:58.1823759Z ✅ Scan completed successfully.
+2026-11-29T10:06:58.1824258Z  • Findings: 0 (0 blocking)
+2026-11-29T10:06:58.1824673Z  • Rules run: 10
+2026-11-29T10:06:58.1825054Z  • Targets scanned: 13
+2026-11-29T10:06:58.1825417Z  • Parsed lines: ~100.0%
+2026-11-29T10:06:58.1825838Z  • Scan was limited to files tracked by git
+2026-11-29T10:06:58.1826372Z  • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+2026-11-29T10:06:58.1827123Z Ran 10 rules on 13 files: 0 findings.
+2026-11-29T10:06:58.1827584Z (need more rules? `semgrep login` for additional free Semgrep Registry rules)
+2026-11-29T10:06:58.1827914Z 
+2026-11-29T10:06:58.1836235Z If Semgrep missed a finding, please send us feedback to let us know!
+2026-11-29T10:06:58.1837069Z See https://semgrep.dev/docs/reporting-false-negatives/
+2026-11-29T10:06:58.9509651Z ##[group]Run semgrep scan --config .semgrep/custom.yml --text-output semgrep-custom.txt --json-output semgrep-custom.json --error .
+2026-11-29T10:06:58.9510637Z [36;1msemgrep scan --config .semgrep/custom.yml --text-output semgrep-custom.txt --json-output semgrep-custom.json --error .[0m
+2026-11-29T10:06:58.9511717Z shell: sh -e {0}
+2026-11-29T10:06:58.9512001Z ##[endgroup]
+2026-11-29T10:07:01.3100867Z                
+2026-11-29T10:07:01.3101531Z                
+2026-11-29T10:07:01.3102185Z ┌─────────────┐
+2026-11-29T10:07:01.3102614Z │ Scan Status │
+2026-11-29T10:07:01.3103016Z └─────────────┘
+2026-11-29T10:07:01.3104455Z   Scanning 21 files tracked by git with 1 Code rule:
+2026-11-29T10:07:01.3108935Z   Scanning 13 files.
+2026-11-29T10:07:01.6538621Z                    
+2026-11-29T10:07:01.6539047Z                    
+2026-11-29T10:07:01.6539635Z ┌─────────────────┐
+2026-11-29T10:07:01.6540030Z │ 3 Code Findings │
+2026-11-29T10:07:01.6540448Z └─────────────────┘
+2026-11-29T10:07:01.6540890Z           
+2026-11-29T10:07:01.6541210Z     T1.php
+2026-11-29T10:07:01.6542030Z    ❯❯❱ semgrep.custom-request-data-in-sql-condition
+2026-11-29T10:07:01.6542675Z           ❰❰ Blocking ❱❱
+2026-11-29T10:07:01.6544060Z           Naudotojo duomenys ($_GET/$_POST) jungiami į SQL sąlygą be parametrizavimo. Naudokite paruoštas
+2026-11-29T10:07:01.6545342Z           užklausas su parametrais (?).                                                                  
+2026-11-29T10:07:01.6546209Z                                                                                                          
+2026-11-29T10:07:01.6546973Z             3┆ $where[] = "name = '" . $_GET['name'] . "'";
+2026-11-29T10:07:01.6547470Z           
+2026-11-29T10:07:01.6547787Z     T2.php
+2026-11-29T10:07:01.6548309Z    ❯❯❱ semgrep.custom-request-data-in-sql-condition
+2026-11-29T10:07:01.6548904Z           ❰❰ Blocking ❱❱
+2026-11-29T10:07:01.6549822Z           Naudotojo duomenys ($_GET/$_POST) jungiami į SQL sąlygą be parametrizavimo. Naudokite paruoštas
+2026-11-29T10:07:01.6551040Z           užklausas su parametrais (?).                                                                  
+2026-11-29T10:07:01.6552200Z                                                                                                          
+2026-11-29T10:07:01.6553189Z             3┆ $where[] = "city = '" . $_POST['city'] . "'";
+2026-11-29T10:07:01.6553735Z           
+2026-11-29T10:07:01.6554076Z     T3.php
+2026-11-29T10:07:01.6554631Z    ❯❯❱ semgrep.custom-request-data-in-sql-condition
+2026-11-29T10:07:01.6555282Z           ❰❰ Blocking ❱❱
+2026-11-29T10:07:01.6556255Z           Naudotojo duomenys ($_GET/$_POST) jungiami į SQL sąlygą be parametrizavimo. Naudokite paruoštas
+2026-11-29T10:07:01.6557461Z           užklausas su parametrais (?).                                                                  
+2026-11-29T10:07:01.6558295Z                                                                                                          
+2026-11-29T10:07:01.6558995Z             3┆ $name = $_GET['name'];
+2026-11-29T10:07:01.6559565Z             4┆ $where[] = "name = '" . $name . "'";
+2026-11-29T10:07:01.6559808Z 
+2026-11-29T10:07:01.6626481Z                 
+2026-11-29T10:07:01.6626838Z                 
+2026-11-29T10:07:01.6627277Z ┌──────────────┐
+2026-11-29T10:07:01.6627564Z │ Scan Summary │
+2026-11-29T10:07:01.6627801Z └──────────────┘
+2026-11-29T10:07:01.6628061Z ✅ Scan completed successfully.
+2026-11-29T10:07:01.6628357Z  • Findings: 3 (3 blocking)
+2026-11-29T10:07:01.6628606Z  • Rules run: 1
+2026-11-29T10:07:01.6628825Z  • Targets scanned: 13
+2026-11-29T10:07:01.6629359Z  • Parsed lines: ~100.0%
+2026-11-29T10:07:01.6629638Z  • Scan was limited to files tracked by git
+2026-11-29T10:07:01.6630145Z  • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+2026-11-29T10:07:01.6630594Z Ran 1 rule on 13 files: 3 findings.
+2026-11-29T10:07:01.9288136Z ##[error]Process completed with exit code 1.
+2026-11-29T10:07:01.9342148Z ##[group]Run semgrep scan --config auto --text-output semgrep-auto.txt .
+2026-11-29T10:07:01.9342745Z [36;1msemgrep scan --config auto --text-output semgrep-auto.txt .[0m
+2026-11-29T10:07:01.9343216Z shell: sh -e {0}
+2026-11-29T10:07:01.9343429Z ##[endgroup]
+2026-11-29T10:07:05.1041243Z                
+2026-11-29T10:07:05.1042001Z                
+2026-11-29T10:07:05.1042549Z ┌─────────────┐
+2026-11-29T10:07:05.1042829Z │ Scan Status │
+2026-11-29T10:07:05.1043091Z └─────────────┘
+2026-11-29T10:07:05.1048056Z   Scanning 23 files tracked by git with 1074 Code rules:
+2026-11-29T10:07:05.1153301Z                                                                                                                         
+2026-11-29T10:07:05.1154121Z   Language      Rules   Files          Origin      Rules                                                                
+2026-11-29T10:07:05.1155238Z  ─────────────────────────────        ───────────────────                                                               
+2026-11-29T10:07:05.1155980Z   <multilang>      47      23          Community    1074                                                                
+2026-11-29T10:07:05.1156686Z   php              38      13                                                                                           
+2026-11-29T10:07:05.1157301Z   yaml             35       2                                                                                           
+2026-11-29T10:07:05.1157898Z   json              4       2                                                                                           
+2026-11-29T10:07:05.1158480Z                                                                                                                         
+2026-11-29T10:07:06.0243201Z                 
+2026-11-29T10:07:06.0243632Z                 
+2026-11-29T10:07:06.0244234Z ┌──────────────┐
+2026-11-29T10:07:06.0244604Z │ Scan Summary │
+2026-11-29T10:07:06.0245007Z └──────────────┘
+2026-11-29T10:07:06.0245463Z ✅ Scan completed successfully.
+2026-11-29T10:07:06.0245958Z  • Findings: 0 (0 blocking)
+2026-11-29T10:07:06.0246377Z  • Rules run: 122
+2026-11-29T10:07:06.0246760Z  • Targets scanned: 23
+2026-11-29T10:07:06.0247175Z  • Parsed lines: ~100.0%
+2026-11-29T10:07:06.0247649Z  • Scan was limited to files tracked by git
+2026-11-29T10:07:06.0248513Z  • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+2026-11-29T10:07:06.0249273Z Ran 122 rules on 23 files: 0 findings.
+2026-11-29T10:07:06.0249736Z (need more rules? `semgrep login` for additional free Semgrep Registry rules)
+2026-11-29T10:07:06.0250113Z 
+2026-11-29T10:07:06.0258759Z If Semgrep missed a finding, please send us feedback to let us know!
+2026-11-29T10:07:06.0259550Z See https://semgrep.dev/docs/reporting-false-negatives/
+2026-11-29T10:07:06.8812323Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-11-29T10:07:06.8812773Z with:
+2026-11-29T10:07:06.8812991Z   name: semgrep-report
+2026-11-29T10:07:06.8813427Z   path: semgrep-php.txt
+semgrep-php.json
+semgrep-custom.txt
+semgrep-custom.json
+semgrep-auto.txt
+
+2026-11-29T10:07:06.8813915Z   if-no-files-found: warn
+2026-11-29T10:07:06.8814154Z   compression-level: 6
+2026-11-29T10:07:06.8814364Z   overwrite: false
+2026-11-29T10:07:06.8814581Z   include-hidden-files: false
+2026-11-29T10:07:06.8814848Z ##[endgroup]
+2026-11-29T10:07:06.8841433Z ##[command]/usr/bin/docker exec  6ba81e54dac602c2d455bdea208ff8fa01c0c5712b68ba79275206866db621d0 sh -c "cat /etc/*release | grep ^ID"
+2026-11-29T10:07:07.2395665Z (node:276) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T10:07:07.2397815Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T10:07:07.2519255Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-11-29T10:07:07.2541667Z The least common ancestor is /__w/Barbershop/Barbershop. This will be the root directory of the artifact
+2026-11-29T10:07:07.2542870Z With the provided path, there will be 5 files uploaded
+2026-11-29T10:07:07.2552347Z Artifact name is valid!
+2026-11-29T10:07:07.2557690Z Root directory input is valid!
+2026-11-29T10:07:07.7176957Z Beginning upload of artifact content to blob storage
+2026-11-29T10:07:07.8486105Z (node:276) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-29T10:07:07.8747096Z Uploaded bytes 2641
+2026-11-29T10:07:07.8886135Z Finished uploading artifact content to blob storage!
+2026-11-29T10:07:07.8887286Z SHA256 digest of uploaded artifact zip is 4ed55537b5311194544f194eb702fc90a02b7ee37ea2eaf232ba5d7751c76bc8
+2026-11-29T10:07:07.8888515Z Finalizing artifact upload
+2026-11-29T10:07:08.2277472Z Artifact semgrep-report.zip successfully finalized. Artifact ID 15305806674
+2026-11-29T10:07:08.2279710Z Artifact semgrep-report has been successfully uploaded! Final size is 2641 bytes. Artifact ID is 15305806674
+2026-11-29T10:07:08.2281923Z Artifact download URL: https://github.com/andriuss25/Barbershop/actions/runs/46250663771/artifacts/15305806674
+2026-11-29T10:07:08.2528757Z Post job cleanup.
+2026-11-29T10:07:08.2536275Z ##[command]/usr/bin/docker exec  6ba81e54dac602c2d455bdea208ff8fa01c0c5712b68ba79275206866db621d0 sh -c "cat /etc/*release | grep ^ID"
+2026-11-29T10:07:08.4852324Z [command]/usr/bin/git version
+2026-11-29T10:07:08.4912578Z git version 2.52.0
+2026-11-29T10:07:08.4962808Z Copying '/github/home/.gitconfig' to '/__w/_temp/a7fe9437-fced-4570-aa72-0bf5568a22d5/.gitconfig'
+2026-11-29T10:07:08.4975321Z Temporarily overriding HOME='/__w/_temp/a7fe9437-fced-4570-aa72-0bf5568a22d5' before making global git config changes
+2026-11-29T10:07:08.4981926Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T10:07:08.4993955Z [command]/usr/bin/git config --global --add safe.directory /__w/Barbershop/Barbershop
+2026-11-29T10:07:08.5046322Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T10:07:08.5098782Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T10:07:08.5366692Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T10:07:08.5406266Z http.https://github.com/.extraheader
+2026-11-29T10:07:08.5421877Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-29T10:07:08.5460149Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T10:07:08.5908656Z Stop and remove container: a1851d6fc90d4e2d8875a8801ba5e3e4_semgrepsemgrep11850_075b54
+2026-11-29T10:07:08.5915179Z ##[command]/usr/bin/docker rm --force 6ba81e54dac602c2d455bdea208ff8fa01c0c5712b68ba79275206866db621d0
+2026-11-29T10:07:08.7086901Z 6ba81e54dac602c2d455bdea208ff8fa01c0c5712b68ba79275206866db621d0
+2026-11-29T10:07:08.7125038Z Remove container network: github_network_6b5757d9c49f4e61b98eba3207f6fb8f
+2026-11-29T10:07:08.7129280Z ##[command]/usr/bin/docker network rm github_network_6b5757d9c49f4e61b98eba3207f6fb8f
+2026-11-29T10:07:08.7855445Z github_network_6b5757d9c49f4e61b98eba3207f6fb8f
+2026-11-29T10:07:08.7934204Z Cleaning up orphan processes
+2026-11-29T10:07:08.8491036Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

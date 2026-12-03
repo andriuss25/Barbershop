@@ -1,0 +1,30 @@
+                   
+                   
+┌─────────────────┐
+│ 3 Code Findings │
+└─────────────────┘
+          
+    T1.php
+   ❯❯❱ semgrep.custom-request-data-in-sql-condition
+          ❰❰ Blocking ❱❱
+          Naudotojo duomenys ($_GET/$_POST) jungiami į SQL sąlygą be parametrizavimo. Naudokite paruoštas
+          užklausas su parametrais (?).                                                                  
+                                                                                                         
+            3┆ $where[] = "name = '" . $_GET['name'] . "'";
+          
+    T2.php
+   ❯❯❱ semgrep.custom-request-data-in-sql-condition
+          ❰❰ Blocking ❱❱
+          Naudotojo duomenys ($_GET/$_POST) jungiami į SQL sąlygą be parametrizavimo. Naudokite paruoštas
+          užklausas su parametrais (?).                                                                  
+                                                                                                         
+            3┆ $where[] = "city = '" . $_POST['city'] . "'";
+          
+    T3.php
+   ❯❯❱ semgrep.custom-request-data-in-sql-condition
+          ❰❰ Blocking ❱❱
+          Naudotojo duomenys ($_GET/$_POST) jungiami į SQL sąlygą be parametrizavimo. Naudokite paruoštas
+          užklausas su parametrais (?).                                                                  
+                                                                                                         
+            3┆ $name = $_GET['name'];
+            4┆ $where[] = "name = '" . $name . "'";

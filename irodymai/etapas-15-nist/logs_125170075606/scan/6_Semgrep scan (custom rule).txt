@@ -1,0 +1,26 @@
+﻿2026-11-29T14:22:16.9697243Z ##[group]Run semgrep scan --config .semgrep/custom.yml --text-output semgrep-custom.txt --json-output semgrep-custom.json --error nist-tests/
+2026-11-29T14:22:16.9698075Z [36;1msemgrep scan --config .semgrep/custom.yml --text-output semgrep-custom.txt --json-output semgrep-custom.json --error nist-tests/[0m
+2026-11-29T14:22:16.9698629Z shell: sh -e {0}
+2026-11-29T14:22:16.9698804Z ##[endgroup]
+2026-11-29T14:22:18.8243511Z                
+2026-11-29T14:22:18.8243892Z                
+2026-11-29T14:22:18.8244410Z ┌─────────────┐
+2026-11-29T14:22:18.8244693Z │ Scan Status │
+2026-11-29T14:22:18.8245012Z └─────────────┘
+2026-11-29T14:22:18.8245340Z   Scanning 21 files tracked by git with 1 Code rule:
+2026-11-29T14:22:18.8248601Z   Scanning 20 files.
+2026-11-29T14:22:19.1130556Z                 
+2026-11-29T14:22:19.1130893Z                 
+2026-11-29T14:22:19.1131359Z ┌──────────────┐
+2026-11-29T14:22:19.1131593Z │ Scan Summary │
+2026-11-29T14:22:19.1131846Z └──────────────┘
+2026-11-29T14:22:19.1132107Z ✅ Scan completed successfully.
+2026-11-29T14:22:19.1132568Z  • Findings: 0 (0 blocking)
+2026-11-29T14:22:19.1132829Z  • Rules run: 1
+2026-11-29T14:22:19.1133065Z  • Targets scanned: 20
+2026-11-29T14:22:19.1133319Z  • Parsed lines: ~100.0%
+2026-11-29T14:22:19.1133617Z  • Scan was limited to files tracked by git
+2026-11-29T14:22:19.1134176Z  • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+2026-11-29T14:22:19.1134655Z Ran 1 rule on 20 files: 0 findings.
+2026-11-29T14:22:19.1144152Z If Semgrep missed a finding, please send us feedback to let us know!
+2026-11-29T14:22:19.1144750Z See https://semgrep.dev/docs/reporting-false-negatives/

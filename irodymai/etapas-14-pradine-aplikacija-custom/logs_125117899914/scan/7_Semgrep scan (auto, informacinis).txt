@@ -1,0 +1,104 @@
+﻿2026-11-29T10:33:54.9246697Z ##[group]Run semgrep scan --config auto --text-output semgrep-auto.txt .
+2026-11-29T10:33:54.9247017Z [36;1msemgrep scan --config auto --text-output semgrep-auto.txt .[0m
+2026-11-29T10:33:54.9247298Z shell: sh -e {0}
+2026-11-29T10:33:54.9247911Z ##[endgroup]
+2026-11-29T10:33:56.8650703Z                
+2026-11-29T10:33:56.8650970Z                
+2026-11-29T10:33:56.8651381Z ┌─────────────┐
+2026-11-29T10:33:56.8651600Z │ Scan Status │
+2026-11-29T10:33:56.8651788Z └─────────────┘
+2026-11-29T10:33:56.8656023Z   Scanning 17 files tracked by git with 1074 Code rules:
+2026-11-29T10:33:56.8792846Z                                                                                                                         
+2026-11-29T10:33:56.8793146Z   Language      Rules   Files          Origin      Rules                                                                
+2026-11-29T10:33:56.8794996Z  ─────────────────────────────        ───────────────────                                                               
+2026-11-29T10:33:56.8795376Z   <multilang>      47      17          Community    1074                                                                
+2026-11-29T10:33:56.8795819Z   php              38       7                                                                                           
+2026-11-29T10:33:56.8796174Z   yaml             35       2                                                                                           
+2026-11-29T10:33:56.8796416Z   json              4       2                                                                                           
+2026-11-29T10:33:56.8796742Z                                                                                                                         
+2026-11-29T10:33:57.4875885Z                    
+2026-11-29T10:33:57.4876238Z                    
+2026-11-29T10:33:57.4876712Z ┌─────────────────┐
+2026-11-29T10:33:57.4876861Z │ 8 Code Findings │
+2026-11-29T10:33:57.4877002Z └─────────────────┘
+2026-11-29T10:33:57.4877119Z                        
+2026-11-29T10:33:57.4877285Z     barbershop/edit.php
+2026-11-29T10:33:57.4877718Z    ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+2026-11-29T10:33:57.4877981Z           ❰❰ Blocking ❱❱
+2026-11-29T10:33:57.4878362Z           User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+2026-11-29T10:33:57.4878955Z           strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+2026-11-29T10:33:57.4879581Z           strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+2026-11-29T10:33:57.4880170Z           data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+2026-11-29T10:33:57.4880712Z           label) VALUES (?, ?)");`) or a safe library.                                                        
+2026-11-29T10:33:57.4881186Z           Details: https://sg.run/lZYG                                                                        
+2026-11-29T10:33:57.4881605Z                                                                                                               
+2026-11-29T10:33:57.4881963Z            19┆ mysqli_query($conn,"
+2026-11-29T10:33:57.4882229Z            20┆ UPDATE klientai
+2026-11-29T10:33:57.4882571Z            21┆ SET vardas='$vardas', telefonas='$telefonas', email='$email'
+2026-11-29T10:33:57.4882967Z            22┆ WHERE id='$klientas_id' ");
+2026-11-29T10:33:57.4883317Z             ⋮┆----------------------------------------
+2026-11-29T10:33:57.4883598Z            24┆ mysqli_query($conn,"
+2026-11-29T10:33:57.4883853Z            25┆ UPDATE registracijos
+2026-11-29T10:33:57.4884115Z            26┆ SET paslauga_id='$paslauga',
+2026-11-29T10:33:57.4884389Z            27┆    meistras_id='$meistras',
+2026-11-29T10:33:57.4885085Z            28┆    data='$data',
+2026-11-29T10:33:57.4885339Z            29┆    laikas_id='$laikas'
+2026-11-29T10:33:57.4885598Z            30┆ WHERE id='$id' ");
+2026-11-29T10:33:57.4886273Z             ⋮┆----------------------------------------
+2026-11-29T10:33:57.4886571Z            39┆ $q = mysqli_query($conn,"
+2026-11-29T10:33:57.4886999Z            40┆ SELECT registracijos.*, klientai.vardas, klientai.telefonas, klientai.email
+2026-11-29T10:33:57.4887404Z            41┆ FROM registracijos
+2026-11-29T10:33:57.4887897Z            42┆ LEFT JOIN klientai ON registracijos.klientas_id = klientai.id
+2026-11-29T10:33:57.4888277Z            43┆ WHERE registracijos.id='$id' ");
+2026-11-29T10:33:57.4888529Z                               
+2026-11-29T10:33:57.4888751Z     barbershop/pagrindinis.php
+2026-11-29T10:33:57.4889157Z    ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+2026-11-29T10:33:57.4889530Z           ❰❰ Blocking ❱❱
+2026-11-29T10:33:57.4889932Z           User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+2026-11-29T10:33:57.4890534Z           strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+2026-11-29T10:33:57.4891141Z           strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+2026-11-29T10:33:57.4891719Z           data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+2026-11-29T10:33:57.4892095Z           label) VALUES (?, ?)");`) or a safe library.                                                        
+2026-11-29T10:33:57.4892389Z           Details: https://sg.run/lZYG                                                                        
+2026-11-29T10:33:57.4892640Z                                                                                                               
+2026-11-29T10:33:57.4892878Z            17┆ $sql="SELECT * FROM registracijos
+2026-11-29T10:33:57.4893068Z            18┆ WHERE data='$data'
+2026-11-29T10:33:57.4893236Z            19┆ AND laikas_id='$laikas'
+2026-11-29T10:33:57.4893416Z            20┆ AND meistras_id='$meistras'";
+2026-11-29T10:33:57.4893618Z             ⋮┆----------------------------------------
+2026-11-29T10:33:57.4893872Z            29┆ $sql = "INSERT INTO klientai (vardas, telefonas, email)
+2026-11-29T10:33:57.4894106Z            30┆ VALUES ('$vardas','$telefonas','$email')";
+2026-11-29T10:33:57.4894311Z             ⋮┆----------------------------------------
+2026-11-29T10:33:57.4894514Z            36┆ $sql2 = "INSERT INTO registracijos
+2026-11-29T10:33:57.4894753Z            37┆ (paslauga_id, meistras_id, klientas_id, data, laikas_id)
+2026-11-29T10:33:57.4895037Z            38┆ VALUES ('$paslauga','$meistras','$klientas_id','$data','$laikas')";
+2026-11-29T10:33:57.4895279Z             ⋮┆----------------------------------------
+2026-11-29T10:33:57.4895487Z           302┆ $sql="SELECT meistrai.*
+2026-11-29T10:33:57.4895665Z           303┆ FROM meistrai
+2026-11-29T10:33:57.4895859Z           304┆ JOIN paslauga_meistras
+2026-11-29T10:33:57.4896063Z           305┆ ON meistrai.id = paslauga_meistras.meistras_id
+2026-11-29T10:33:57.4896319Z           306┆ WHERE paslauga_meistras.paslauga_id='$paslauga'";
+2026-11-29T10:33:57.4896540Z             ⋮┆----------------------------------------
+2026-11-29T10:33:57.4896729Z           342┆ $sql="SELECT *
+2026-11-29T10:33:57.4896881Z           343┆ FROM laikai
+2026-11-29T10:33:57.4897034Z           344┆ WHERE id NOT IN
+2026-11-29T10:33:57.4897181Z           345┆ (
+2026-11-29T10:33:57.4897325Z           346┆ SELECT laikas_id
+2026-11-29T10:33:57.4897653Z           347┆ FROM registracijos
+2026-11-29T10:33:57.4897829Z           348┆ WHERE meistras_id='$meistras'
+2026-11-29T10:33:57.4898003Z           349┆ AND data='$data'
+2026-11-29T10:33:57.4898152Z           350┆ )";
+2026-11-29T10:33:57.4898223Z 
+2026-11-29T10:33:57.4942652Z                 
+2026-11-29T10:33:57.4943056Z                 
+2026-11-29T10:33:57.4943261Z ┌──────────────┐
+2026-11-29T10:33:57.4943385Z │ Scan Summary │
+2026-11-29T10:33:57.4943509Z └──────────────┘
+2026-11-29T10:33:57.4943650Z ✅ Scan completed successfully.
+2026-11-29T10:33:57.4943947Z  • Findings: 8 (8 blocking)
+2026-11-29T10:33:57.4944092Z  • Rules run: 122
+2026-11-29T10:33:57.4944225Z  • Targets scanned: 17
+2026-11-29T10:33:57.4944370Z  • Parsed lines: ~100.0%
+2026-11-29T10:33:57.4944534Z  • Scan was limited to files tracked by git
+2026-11-29T10:33:57.4944846Z  • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+2026-11-29T10:33:57.4945092Z Ran 122 rules on 17 files: 8 findings.

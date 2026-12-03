@@ -1,0 +1,8 @@
+2026-11-29T14:21:50.7490000Z Job is about to start running on the hosted runner: GitHub Actions 1000000065
+2026-11-29T14:21:50.7290000Z Evaluating scan.if
+2026-11-29T14:21:50.7290000Z Evaluating: success()
+2026-11-29T14:21:50.7290000Z Result: true
+2026-11-29T14:21:50.7490000Z Job is waiting for a hosted runner to come online.
+2026-11-29T14:21:50.7370000Z Requested labels: ubuntu-latest
+2026-11-29T14:21:50.7370000Z Job defined at: andriuss25/Barbershop/.github/workflows/security.yml@refs/heads/nist-benchmark
+2026-11-29T14:21:50.7370000Z Waiting for a runner to pick up this job...

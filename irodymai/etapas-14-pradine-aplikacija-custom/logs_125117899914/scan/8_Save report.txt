@@ -1,0 +1,31 @@
+﻿2026-11-29T10:33:58.0983611Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-11-29T10:33:58.0983878Z with:
+2026-11-29T10:33:58.0984008Z   name: semgrep-report
+2026-11-29T10:33:58.0984249Z   path: semgrep-php.txt
+semgrep-php.json
+semgrep-custom.txt
+semgrep-custom.json
+semgrep-auto.txt
+
+2026-11-29T10:33:58.0984543Z   if-no-files-found: warn
+2026-11-29T10:33:58.0984681Z   compression-level: 6
+2026-11-29T10:33:58.0984805Z   overwrite: false
+2026-11-29T10:33:58.0984930Z   include-hidden-files: false
+2026-11-29T10:33:58.0985071Z ##[endgroup]
+2026-11-29T10:33:58.0988315Z ##[command]/usr/bin/docker exec  e908897854099060d8f5fdda7725d0f0ef2468d8c0c225c71f89d2618e83dad1 sh -c "cat /etc/*release | grep ^ID"
+2026-11-29T10:33:58.3408327Z (node:275) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-29T10:33:58.3408938Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T10:33:58.3479426Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-11-29T10:33:58.3494789Z The least common ancestor is /__w/Barbershop/Barbershop. This will be the root directory of the artifact
+2026-11-29T10:33:58.3495563Z With the provided path, there will be 5 files uploaded
+2026-11-29T10:33:58.3501514Z Artifact name is valid!
+2026-11-29T10:33:58.3503871Z Root directory input is valid!
+2026-11-29T10:33:58.9251518Z Beginning upload of artifact content to blob storage
+2026-11-29T10:33:59.0728223Z (node:275) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-29T10:33:59.3192493Z Uploaded bytes 7627
+2026-11-29T10:33:59.3851428Z Finished uploading artifact content to blob storage!
+2026-11-29T10:33:59.3852065Z SHA256 digest of uploaded artifact zip is 6ecda292c000fcc5d683167ebd70f4233b23368e774192c9638ebc15dd1557c6
+2026-11-29T10:33:59.3852596Z Finalizing artifact upload
+2026-11-29T10:33:59.7388477Z Artifact semgrep-report.zip successfully finalized. Artifact ID 15306662925
+2026-11-29T10:33:59.7408170Z Artifact semgrep-report has been successfully uploaded! Final size is 7627 bytes. Artifact ID is 15306662925
+2026-11-29T10:33:59.7514811Z Artifact download URL: https://github.com/andriuss25/Barbershop/actions/runs/46252897129/artifacts/15306662925

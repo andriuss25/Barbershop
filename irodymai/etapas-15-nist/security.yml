@@ -1,0 +1,32 @@
+name: NIST Benchmark
+
+on: [push, workflow_dispatch]
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    container: semgrep/semgrep:1.185.0
+
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Semgrep version
+        run: semgrep --version
+
+      - name: Semgrep scan (p/php)
+        run: semgrep scan --config p/php --severity ERROR --text-output semgrep-php.txt --json-output semgrep-php.json --error nist-tests/
+
+      - name: Semgrep scan (custom rule)
+        if: always()
+        run: semgrep scan --config .semgrep/custom.yml --text-output semgrep-custom.txt --json-output semgrep-custom.json --error nist-tests/
+
+      - name: Save report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nist-semgrep-report
+          path: |
+            semgrep-php.txt
+            semgrep-php.json
+            semgrep-custom.txt
+            semgrep-custom.json

@@ -1,0 +1,56 @@
+﻿2026-11-29T10:06:58.9509636Z ##[group]Run semgrep scan --config .semgrep/custom.yml --text-output semgrep-custom.txt --json-output semgrep-custom.json --error .
+2026-11-29T10:06:58.9510633Z [36;1msemgrep scan --config .semgrep/custom.yml --text-output semgrep-custom.txt --json-output semgrep-custom.json --error .[0m
+2026-11-29T10:06:58.9511712Z shell: sh -e {0}
+2026-11-29T10:06:58.9511999Z ##[endgroup]
+2026-11-29T10:07:01.3100815Z                
+2026-11-29T10:07:01.3101522Z                
+2026-11-29T10:07:01.3102177Z ┌─────────────┐
+2026-11-29T10:07:01.3102605Z │ Scan Status │
+2026-11-29T10:07:01.3103011Z └─────────────┘
+2026-11-29T10:07:01.3104445Z   Scanning 21 files tracked by git with 1 Code rule:
+2026-11-29T10:07:01.3108920Z   Scanning 13 files.
+2026-11-29T10:07:01.6538572Z                    
+2026-11-29T10:07:01.6539043Z                    
+2026-11-29T10:07:01.6539631Z ┌─────────────────┐
+2026-11-29T10:07:01.6540024Z │ 3 Code Findings │
+2026-11-29T10:07:01.6540435Z └─────────────────┘
+2026-11-29T10:07:01.6540775Z           
+2026-11-29T10:07:01.6541206Z     T1.php
+2026-11-29T10:07:01.6542015Z    ❯❯❱ semgrep.custom-request-data-in-sql-condition
+2026-11-29T10:07:01.6542665Z           ❰❰ Blocking ❱❱
+2026-11-29T10:07:01.6544046Z           Naudotojo duomenys ($_GET/$_POST) jungiami į SQL sąlygą be parametrizavimo. Naudokite paruoštas
+2026-11-29T10:07:01.6545331Z           užklausas su parametrais (?).                                                                  
+2026-11-29T10:07:01.6546188Z                                                                                                          
+2026-11-29T10:07:01.6546967Z             3┆ $where[] = "name = '" . $_GET['name'] . "'";
+2026-11-29T10:07:01.6547465Z           
+2026-11-29T10:07:01.6547783Z     T2.php
+2026-11-29T10:07:01.6548303Z    ❯❯❱ semgrep.custom-request-data-in-sql-condition
+2026-11-29T10:07:01.6548898Z           ❰❰ Blocking ❱❱
+2026-11-29T10:07:01.6549794Z           Naudotojo duomenys ($_GET/$_POST) jungiami į SQL sąlygą be parametrizavimo. Naudokite paruoštas
+2026-11-29T10:07:01.6551028Z           užklausas su parametrais (?).                                                                  
+2026-11-29T10:07:01.6552187Z                                                                                                          
+2026-11-29T10:07:01.6553180Z             3┆ $where[] = "city = '" . $_POST['city'] . "'";
+2026-11-29T10:07:01.6553729Z           
+2026-11-29T10:07:01.6554071Z     T3.php
+2026-11-29T10:07:01.6554624Z    ❯❯❱ semgrep.custom-request-data-in-sql-condition
+2026-11-29T10:07:01.6555274Z           ❰❰ Blocking ❱❱
+2026-11-29T10:07:01.6556245Z           Naudotojo duomenys ($_GET/$_POST) jungiami į SQL sąlygą be parametrizavimo. Naudokite paruoštas
+2026-11-29T10:07:01.6557450Z           užklausas su parametrais (?).                                                                  
+2026-11-29T10:07:01.6558289Z                                                                                                          
+2026-11-29T10:07:01.6558969Z             3┆ $name = $_GET['name'];
+2026-11-29T10:07:01.6559555Z             4┆ $where[] = "name = '" . $name . "'";
+2026-11-29T10:07:01.6559802Z 
+2026-11-29T10:07:01.6626465Z                 
+2026-11-29T10:07:01.6626833Z                 
+2026-11-29T10:07:01.6627272Z ┌──────────────┐
+2026-11-29T10:07:01.6627561Z │ Scan Summary │
+2026-11-29T10:07:01.6627799Z └──────────────┘
+2026-11-29T10:07:01.6628057Z ✅ Scan completed successfully.
+2026-11-29T10:07:01.6628354Z  • Findings: 3 (3 blocking)
+2026-11-29T10:07:01.6628603Z  • Rules run: 1
+2026-11-29T10:07:01.6628822Z  • Targets scanned: 13
+2026-11-29T10:07:01.6629356Z  • Parsed lines: ~100.0%
+2026-11-29T10:07:01.6629635Z  • Scan was limited to files tracked by git
+2026-11-29T10:07:01.6630141Z  • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+2026-11-29T10:07:01.6630591Z Ran 1 rule on 13 files: 3 findings.
+2026-11-29T10:07:01.9288103Z ##[error]Process completed with exit code 1.

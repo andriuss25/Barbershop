@@ -1,0 +1,193 @@
+﻿2026-11-29T10:33:50.6790713Z ##[group]Run semgrep scan --config p/php --severity ERROR --text-output semgrep-php.txt --json-output semgrep-php.json --error .
+2026-11-29T10:33:50.6791237Z [36;1msemgrep scan --config p/php --severity ERROR --text-output semgrep-php.txt --json-output semgrep-php.json --error .[0m
+2026-11-29T10:33:50.6791601Z shell: sh -e {0}
+2026-11-29T10:33:50.6791718Z ##[endgroup]
+2026-11-29T10:33:52.0706595Z                
+2026-11-29T10:33:52.0707068Z                
+2026-11-29T10:33:52.0707687Z ┌─────────────┐
+2026-11-29T10:33:52.0707900Z │ Scan Status │
+2026-11-29T10:33:52.0708101Z └─────────────┘
+2026-11-29T10:33:52.0720015Z   Scanning 13 files tracked by git with 10 Code rules:
+2026-11-29T10:33:52.0720397Z   Scanning 7 files with 10 php rules.
+2026-11-29T10:33:52.4328928Z                     
+2026-11-29T10:33:52.4329199Z                     
+2026-11-29T10:33:52.4329568Z ┌──────────────────┐
+2026-11-29T10:33:52.4329713Z │ 26 Code Findings │
+2026-11-29T10:33:52.4329848Z └──────────────────┘
+2026-11-29T10:33:52.4330074Z                         
+2026-11-29T10:33:52.4330215Z     barbershop/admin.php
+2026-11-29T10:33:52.4330465Z    ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+2026-11-29T10:33:52.4330700Z           ❰❰ Blocking ❱❱
+2026-11-29T10:33:52.4331008Z           `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+2026-11-29T10:33:52.4331712Z           showing data to users.                                                                             
+2026-11-29T10:33:52.4332004Z           Details: https://sg.run/Bqqb                                                                       
+2026-11-29T10:33:52.4332265Z                                                                                                              
+2026-11-29T10:33:52.4332573Z            ▶▶┆ Autofix ▶ echo htmlentities(isset($_GET['data_nuo']) ? $_GET['data_nuo'] : '');
+2026-11-29T10:33:52.4332921Z            84┆ <input type="date" name="data_nuo" value="<?php echo isset($_GET['data_nuo']) ?
+2026-11-29T10:33:52.4333242Z                $_GET['data_nuo'] : ''; ?>">                                                   
+2026-11-29T10:33:52.4333786Z             ⋮┆----------------------------------------
+2026-11-29T10:33:52.4334064Z            ▶▶┆ Autofix ▶ echo htmlentities(isset($_GET['data_iki']) ? $_GET['data_iki'] : '');
+2026-11-29T10:33:52.4334392Z            85┆ <input type="date" name="data_iki" value="<?php echo isset($_GET['data_iki']) ?
+2026-11-29T10:33:52.4334662Z                $_GET['data_iki'] : ''; ?>">                                                   
+2026-11-29T10:33:52.4334887Z             ⋮┆----------------------------------------
+2026-11-29T10:33:52.4335116Z            ▶▶┆ Autofix ▶ echo htmlentities("<td>".$row['data']."</td>");
+2026-11-29T10:33:52.4335337Z           171┆ echo "<td>".$row['data']."</td>";
+2026-11-29T10:33:52.4335531Z             ⋮┆----------------------------------------
+2026-11-29T10:33:52.4335790Z            ▶▶┆ Autofix ▶ echo htmlentities("<td>".$row['laikas']."</td>");
+2026-11-29T10:33:52.4336027Z           172┆ echo "<td>".$row['laikas']."</td>";
+2026-11-29T10:33:52.4336218Z             ⋮┆----------------------------------------
+2026-11-29T10:33:52.4336464Z            ▶▶┆ Autofix ▶ echo htmlentities("<td>".$row['klientas']."</td>");
+2026-11-29T10:33:52.4336698Z           173┆ echo "<td>".$row['klientas']."</td>";
+2026-11-29T10:33:52.4336901Z             ⋮┆----------------------------------------
+2026-11-29T10:33:52.4337132Z            ▶▶┆ Autofix ▶ echo htmlentities("<td>".$row['paslauga']."</td>");
+2026-11-29T10:33:52.4337371Z           174┆ echo "<td>".$row['paslauga']."</td>";
+2026-11-29T10:33:52.4337792Z             ⋮┆----------------------------------------
+2026-11-29T10:33:52.4338096Z            ▶▶┆ Autofix ▶ echo htmlentities("<td>".$row['meistras']."</td>");
+2026-11-29T10:33:52.4338327Z           175┆ echo "<td>".$row['meistras']."</td>";
+2026-11-29T10:33:52.4338520Z             ⋮┆----------------------------------------
+2026-11-29T10:33:52.4339052Z            ▶▶┆ Autofix ▶ echo htmlentities("<td>".$row['kaina']." €</td>");
+2026-11-29T10:33:52.4339281Z           176┆ echo "<td>".$row['kaina']." €</td>";
+2026-11-29T10:33:52.4339477Z             ⋮┆----------------------------------------
+2026-11-29T10:33:52.4339799Z            ▶▶┆ Autofix ▶ echo htmlentities("<td> <a href='edit.php?id=".$row['id']."' class='btn-action'>Edit</a> <a
+2026-11-29T10:33:52.4340165Z               href='delete.php?id=".$row['id']."' class='btn-action'>Delete</a> </td>");                            
+2026-11-29T10:33:52.4340430Z           177┆ echo "<td>
+2026-11-29T10:33:52.4340649Z           178┆    <a href='edit.php?id=".$row['id']."' class='btn-action'>Edit</a>
+2026-11-29T10:33:52.4340943Z           179┆    <a href='delete.php?id=".$row['id']."' class='btn-action'>Delete</a>
+2026-11-29T10:33:52.4341162Z           180┆    </td>";
+2026-11-29T10:33:52.4341287Z                        
+2026-11-29T10:33:52.4341418Z     barbershop/edit.php
+2026-11-29T10:33:52.4341647Z    ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+2026-11-29T10:33:52.4341891Z           ❰❰ Blocking ❱❱
+2026-11-29T10:33:52.4342137Z           User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+2026-11-29T10:33:52.4342517Z           strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+2026-11-29T10:33:52.4342976Z           strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+2026-11-29T10:33:52.4343332Z           data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+2026-11-29T10:33:52.4343650Z           label) VALUES (?, ?)");`) or a safe library.                                                        
+2026-11-29T10:33:52.4343941Z           Details: https://sg.run/lZYG                                                                        
+2026-11-29T10:33:52.4344192Z                                                                                                               
+2026-11-29T10:33:52.4344409Z            19┆ mysqli_query($conn,"
+2026-11-29T10:33:52.4344580Z            20┆ UPDATE klientai
+2026-11-29T10:33:52.4344794Z            21┆ SET vardas='$vardas', telefonas='$telefonas', email='$email'
+2026-11-29T10:33:52.4345042Z            22┆ WHERE id='$klientas_id' ");
+2026-11-29T10:33:52.4345237Z             ⋮┆----------------------------------------
+2026-11-29T10:33:52.4345417Z            24┆ mysqli_query($conn,"
+2026-11-29T10:33:52.4345583Z            25┆ UPDATE registracijos
+2026-11-29T10:33:52.4345753Z            26┆ SET paslauga_id='$paslauga',
+2026-11-29T10:33:52.4345930Z            27┆    meistras_id='$meistras',
+2026-11-29T10:33:52.4346114Z            28┆    data='$data',
+2026-11-29T10:33:52.4346285Z            29┆    laikas_id='$laikas'
+2026-11-29T10:33:52.4346454Z            30┆ WHERE id='$id' ");
+2026-11-29T10:33:52.4346646Z             ⋮┆----------------------------------------
+2026-11-29T10:33:52.4346837Z            39┆ $q = mysqli_query($conn,"
+2026-11-29T10:33:52.4347101Z            40┆ SELECT registracijos.*, klientai.vardas, klientai.telefonas, klientai.email
+2026-11-29T10:33:52.4347347Z            41┆ FROM registracijos
+2026-11-29T10:33:52.4347780Z            42┆ LEFT JOIN klientai ON registracijos.klientas_id = klientai.id
+2026-11-29T10:33:52.4348042Z            43┆ WHERE registracijos.id='$id' ");
+2026-11-29T10:33:52.4348201Z    
+2026-11-29T10:33:52.4348391Z    ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+2026-11-29T10:33:52.4348631Z           ❰❰ Blocking ❱❱
+2026-11-29T10:33:52.4348869Z           `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+2026-11-29T10:33:52.4349181Z           showing data to users.                                                                             
+2026-11-29T10:33:52.4349454Z           Details: https://sg.run/Bqqb                                                                       
+2026-11-29T10:33:52.4349848Z                                                                                                              
+2026-11-29T10:33:52.4350075Z            ▶▶┆ Autofix ▶ echo htmlentities($row['id']);
+2026-11-29T10:33:52.4350327Z            64┆ <input type="hidden" name="id" value="<?php echo $row['id']; ?>">
+2026-11-29T10:33:52.4350568Z             ⋮┆----------------------------------------
+2026-11-29T10:33:52.4350791Z            ▶▶┆ Autofix ▶ echo htmlentities($row['klientas_id']);
+2026-11-29T10:33:52.4351084Z            65┆ <input type="hidden" name="klientas_id" value="<?php echo $row['klientas_id']; ?>">
+2026-11-29T10:33:52.4351346Z             ⋮┆----------------------------------------
+2026-11-29T10:33:52.4351557Z            ▶▶┆ Autofix ▶ echo htmlentities($row['vardas']);
+2026-11-29T10:33:52.4351813Z            68┆ <input type="text" name="vardas" value="<?php echo $row['vardas']; ?>">
+2026-11-29T10:33:52.4352052Z             ⋮┆----------------------------------------
+2026-11-29T10:33:52.4352270Z            ▶▶┆ Autofix ▶ echo htmlentities($row['telefonas']);
+2026-11-29T10:33:52.4352540Z            71┆ <input type="text" name="telefonas" value="<?php echo $row['telefonas']; ?>">
+2026-11-29T10:33:52.4352796Z             ⋮┆----------------------------------------
+2026-11-29T10:33:52.4353001Z            ▶▶┆ Autofix ▶ echo htmlentities($row['email']);
+2026-11-29T10:33:52.4353348Z            74┆ <input type="email" name="email" value="<?php echo $row['email']; ?>">
+2026-11-29T10:33:52.4353586Z             ⋮┆----------------------------------------
+2026-11-29T10:33:52.4353787Z            ▶▶┆ Autofix ▶ echo htmlentities($row['data']);
+2026-11-29T10:33:52.4354038Z            99┆ <input type="date" name="data" value="<?php echo $row['data']; ?>">
+2026-11-29T10:33:52.4354238Z                               
+2026-11-29T10:33:52.4354378Z     barbershop/pagrindinis.php
+2026-11-29T10:33:52.4354614Z    ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+2026-11-29T10:33:52.4354849Z           ❰❰ Blocking ❱❱
+2026-11-29T10:33:52.4355095Z           User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+2026-11-29T10:33:52.4355459Z           strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+2026-11-29T10:33:52.4355815Z           strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+2026-11-29T10:33:52.4356175Z           data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+2026-11-29T10:33:52.4356493Z           label) VALUES (?, ?)");`) or a safe library.                                                        
+2026-11-29T10:33:52.4356777Z           Details: https://sg.run/lZYG                                                                        
+2026-11-29T10:33:52.4357031Z                                                                                                               
+2026-11-29T10:33:52.4357258Z            17┆ $sql="SELECT * FROM registracijos
+2026-11-29T10:33:52.4357564Z            18┆ WHERE data='$data'
+2026-11-29T10:33:52.4357780Z            19┆ AND laikas_id='$laikas'
+2026-11-29T10:33:52.4357957Z            20┆ AND meistras_id='$meistras'";
+2026-11-29T10:33:52.4358143Z             ⋮┆----------------------------------------
+2026-11-29T10:33:52.4358371Z            29┆ $sql = "INSERT INTO klientai (vardas, telefonas, email)
+2026-11-29T10:33:52.4358606Z            30┆ VALUES ('$vardas','$telefonas','$email')";
+2026-11-29T10:33:52.4358806Z             ⋮┆----------------------------------------
+2026-11-29T10:33:52.4359002Z            36┆ $sql2 = "INSERT INTO registracijos
+2026-11-29T10:33:52.4359228Z            37┆ (paslauga_id, meistras_id, klientas_id, data, laikas_id)
+2026-11-29T10:33:52.4359497Z            38┆ VALUES ('$paslauga','$meistras','$klientas_id','$data','$laikas')";
+2026-11-29T10:33:52.4359735Z             ⋮┆----------------------------------------
+2026-11-29T10:33:52.4359916Z           302┆ $sql="SELECT meistrai.*
+2026-11-29T10:33:52.4360182Z           303┆ FROM meistrai
+2026-11-29T10:33:52.4360341Z           304┆ JOIN paslauga_meistras
+2026-11-29T10:33:52.4360543Z           305┆ ON meistrai.id = paslauga_meistras.meistras_id
+2026-11-29T10:33:52.4360780Z           306┆ WHERE paslauga_meistras.paslauga_id='$paslauga'";
+2026-11-29T10:33:52.4360957Z    
+2026-11-29T10:33:52.4361148Z    ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+2026-11-29T10:33:52.4361359Z           ❰❰ Blocking ❱❱
+2026-11-29T10:33:52.4361592Z           `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+2026-11-29T10:33:52.4361901Z           showing data to users.                                                                             
+2026-11-29T10:33:52.4362171Z           Details: https://sg.run/Bqqb                                                                       
+2026-11-29T10:33:52.4362420Z                                                                                                              
+2026-11-29T10:33:52.4362783Z            ▶▶┆ Autofix ▶ echo htmlentities("<option value='".$row['id']."' $selected>".$row['vardas']."</option>");
+2026-11-29T10:33:52.4363143Z           321┆ echo "<option value='".$row['id']."' $selected>".$row['vardas']."</option>";
+2026-11-29T10:33:52.4363393Z             ⋮┆----------------------------------------
+2026-11-29T10:33:52.4363695Z            ▶▶┆ Autofix ▶ echo htmlentities($_POST['data']);
+2026-11-29T10:33:52.4364005Z           329┆ <input type="date" name="data" value="<?php if(isset($_POST['data'])) echo $_POST['data'];
+2026-11-29T10:33:52.4364318Z                ?>" onchange="this.form.submit()" required>                                               
+2026-11-29T10:33:52.4364535Z    
+2026-11-29T10:33:52.4364737Z    ❯❯❱ php.lang.security.injection.tainted-sql-string.tainted-sql-string
+2026-11-29T10:33:52.4364969Z           ❰❰ Blocking ❱❱
+2026-11-29T10:33:52.4365205Z           User data flows into this manually-constructed SQL string. User data can be safely inserted into SQL
+2026-11-29T10:33:52.4365581Z           strings using prepared statements or an object-relational mapper (ORM). Manually-constructed SQL    
+2026-11-29T10:33:52.4365935Z           strings is a possible indicator of SQL injection, which could let an attacker steal or manipulate   
+2026-11-29T10:33:52.4366286Z           data from the database. Instead, use prepared statements (`$mysqli->prepare("INSERT INTO test(id,   
+2026-11-29T10:33:52.4366609Z           label) VALUES (?, ?)");`) or a safe library.                                                        
+2026-11-29T10:33:52.4366888Z           Details: https://sg.run/lZYG                                                                        
+2026-11-29T10:33:52.4367135Z                                                                                                               
+2026-11-29T10:33:52.4367348Z           342┆ $sql="SELECT *
+2026-11-29T10:33:52.4367578Z           343┆ FROM laikai
+2026-11-29T10:33:52.4367800Z           344┆ WHERE id NOT IN
+2026-11-29T10:33:52.4367947Z           345┆ (
+2026-11-29T10:33:52.4368089Z           346┆ SELECT laikas_id
+2026-11-29T10:33:52.4368246Z           347┆ FROM registracijos
+2026-11-29T10:33:52.4368414Z           348┆ WHERE meistras_id='$meistras'
+2026-11-29T10:33:52.4368585Z           349┆ AND data='$data'
+2026-11-29T10:33:52.4368734Z           350┆ )";
+2026-11-29T10:33:52.4368847Z    
+2026-11-29T10:33:52.4369036Z    ❯❯❱ php.lang.security.injection.echoed-request.echoed-request
+2026-11-29T10:33:52.4369261Z           ❰❰ Blocking ❱❱
+2026-11-29T10:33:52.4369494Z           `Echo`ing user input risks cross-site scripting vulnerability. You should use `htmlentities()` when
+2026-11-29T10:33:52.4369801Z           showing data to users.                                                                             
+2026-11-29T10:33:52.4370070Z           Details: https://sg.run/Bqqb                                                                       
+2026-11-29T10:33:52.4370420Z                                                                                                              
+2026-11-29T10:33:52.4370738Z            ▶▶┆ Autofix ▶ echo htmlentities("<option value='".$row['id']."'>".$row['laikas']."</option>");
+2026-11-29T10:33:52.4371060Z           355┆ echo "<option value='".$row['id']."'>".$row['laikas']."</option>";
+2026-11-29T10:33:52.4371220Z 
+2026-11-29T10:33:52.4391617Z                 
+2026-11-29T10:33:52.4391831Z                 
+2026-11-29T10:33:52.4392056Z ┌──────────────┐
+2026-11-29T10:33:52.4392188Z │ Scan Summary │
+2026-11-29T10:33:52.4392314Z └──────────────┘
+2026-11-29T10:33:52.4392452Z ✅ Scan completed successfully.
+2026-11-29T10:33:52.4392631Z  • Findings: 26 (26 blocking)
+2026-11-29T10:33:52.4392776Z  • Rules run: 10
+2026-11-29T10:33:52.4392906Z  • Targets scanned: 7
+2026-11-29T10:33:52.4393062Z  • Parsed lines: ~100.0%
+2026-11-29T10:33:52.4393223Z  • Scan was limited to files tracked by git
+2026-11-29T10:33:52.4393501Z  • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+2026-11-29T10:33:52.4393755Z Ran 10 rules on 7 files: 26 findings.
+2026-11-29T10:33:53.0278058Z ##[error]Process completed with exit code 1.

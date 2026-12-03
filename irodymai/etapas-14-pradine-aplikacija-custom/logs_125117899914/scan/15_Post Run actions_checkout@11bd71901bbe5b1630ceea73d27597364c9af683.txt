@@ -1,0 +1,14 @@
+﻿2026-11-29T10:33:59.7577905Z Post job cleanup.
+2026-11-29T10:33:59.7582039Z ##[command]/usr/bin/docker exec  e908897854099060d8f5fdda7725d0f0ef2468d8c0c225c71f89d2618e83dad1 sh -c "cat /etc/*release | grep ^ID"
+2026-11-29T10:33:59.9046261Z [command]/usr/bin/git version
+2026-11-29T10:33:59.9085423Z git version 2.52.0
+2026-11-29T10:33:59.9116800Z Copying '/github/home/.gitconfig' to '/__w/_temp/f1ac73b8-bbd9-4e5d-a935-fece93a63672/.gitconfig'
+2026-11-29T10:33:59.9125900Z Temporarily overriding HOME='/__w/_temp/f1ac73b8-bbd9-4e5d-a935-fece93a63672' before making global git config changes
+2026-11-29T10:33:59.9141442Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T10:33:59.9142161Z [command]/usr/bin/git config --global --add safe.directory /__w/Barbershop/Barbershop
+2026-11-29T10:33:59.9178548Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T10:33:59.9221578Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T10:33:59.9401497Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T10:33:59.9428521Z http.https://github.com/.extraheader
+2026-11-29T10:33:59.9439118Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-29T10:33:59.9467404Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"

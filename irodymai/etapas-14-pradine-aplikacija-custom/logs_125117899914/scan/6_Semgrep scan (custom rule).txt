@@ -1,0 +1,48 @@
+﻿2026-11-29T10:33:53.0315711Z ##[group]Run semgrep scan --config .semgrep/custom.yml --text-output semgrep-custom.txt --json-output semgrep-custom.json --error .
+2026-11-29T10:33:53.0316378Z [36;1msemgrep scan --config .semgrep/custom.yml --text-output semgrep-custom.txt --json-output semgrep-custom.json --error .[0m
+2026-11-29T10:33:53.0316761Z shell: sh -e {0}
+2026-11-29T10:33:53.0316888Z ##[endgroup]
+2026-11-29T10:33:54.3842424Z                
+2026-11-29T10:33:54.3842744Z                
+2026-11-29T10:33:54.3843222Z ┌─────────────┐
+2026-11-29T10:33:54.3843422Z │ Scan Status │
+2026-11-29T10:33:54.3843645Z └─────────────┘
+2026-11-29T10:33:54.3844013Z   Scanning 15 files tracked by git with 1 Code rule:
+2026-11-29T10:33:54.3845948Z   Scanning 7 files.
+2026-11-29T10:33:54.6427650Z                    
+2026-11-29T10:33:54.6427996Z                    
+2026-11-29T10:33:54.6428472Z ┌─────────────────┐
+2026-11-29T10:33:54.6428680Z │ 5 Code Findings │
+2026-11-29T10:33:54.6428886Z └─────────────────┘
+2026-11-29T10:33:54.6429059Z                         
+2026-11-29T10:33:54.6429369Z     barbershop/admin.php
+2026-11-29T10:33:54.6429674Z    ❯❯❱ semgrep.custom-request-data-in-sql-condition
+2026-11-29T10:33:54.6430020Z           ❰❰ Blocking ❱❱
+2026-11-29T10:33:54.6430540Z           Naudotojo duomenys ($_GET/$_POST) jungiami į SQL sąlygą be parametrizavimo. Naudokite paruoštas
+2026-11-29T10:33:54.6430931Z           užklausas su parametrais (?).                                                                  
+2026-11-29T10:33:54.6431318Z                                                                                                          
+2026-11-29T10:33:54.6431598Z           127┆ $where[] = "registracijos.meistras_id='".$_GET['meistras']."'";
+2026-11-29T10:33:54.6431868Z             ⋮┆----------------------------------------
+2026-11-29T10:33:54.6432119Z           131┆ $where[] = "registracijos.paslauga_id='".$_GET['paslauga']."'";
+2026-11-29T10:33:54.6432368Z             ⋮┆----------------------------------------
+2026-11-29T10:33:54.6432611Z           135┆ $where[] = "registracijos.data >= '".$_GET['data_nuo']."'";
+2026-11-29T10:33:54.6432874Z             ⋮┆----------------------------------------
+2026-11-29T10:33:54.6433111Z           139┆ $where[] = "registracijos.data <= '".$_GET['data_iki']."'";
+2026-11-29T10:33:54.6433340Z             ⋮┆----------------------------------------
+2026-11-29T10:33:54.6433533Z           143┆ $kl = $_GET['klientas'];
+2026-11-29T10:33:54.6433741Z           144┆ $where[] = "klientai.vardas LIKE '%".$kl."%'";
+2026-11-29T10:33:54.6433867Z 
+2026-11-29T10:33:54.6489126Z                 
+2026-11-29T10:33:54.6489424Z                 
+2026-11-29T10:33:54.6493433Z ┌──────────────┐
+2026-11-29T10:33:54.6493626Z │ Scan Summary │
+2026-11-29T10:33:54.6493765Z └──────────────┘
+2026-11-29T10:33:54.6493916Z ✅ Scan completed successfully.
+2026-11-29T10:33:54.6494110Z  • Findings: 5 (5 blocking)
+2026-11-29T10:33:54.6494261Z  • Rules run: 1
+2026-11-29T10:33:54.6494400Z  • Targets scanned: 7
+2026-11-29T10:33:54.6494549Z  • Parsed lines: ~100.0%
+2026-11-29T10:33:54.6494748Z  • Scan was limited to files tracked by git
+2026-11-29T10:33:54.6495053Z  • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+2026-11-29T10:33:54.6495327Z Ran 1 rule on 7 files: 5 findings.
+2026-11-29T10:33:54.9205650Z ##[error]Process completed with exit code 1.

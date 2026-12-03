@@ -1,0 +1,71 @@
+﻿2026-11-29T14:22:07.6364187Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-11-29T14:22:07.6364730Z with:
+2026-11-29T14:22:07.6364930Z   repository: andriuss25/Barbershop
+2026-11-29T14:22:07.6367025Z   token: ***
+2026-11-29T14:22:07.6367211Z   ssh-strict: true
+2026-11-29T14:22:07.6367388Z   ssh-user: git
+2026-11-29T14:22:07.6367570Z   persist-credentials: true
+2026-11-29T14:22:07.6367761Z   clean: true
+2026-11-29T14:22:07.6367940Z   sparse-checkout-cone-mode: true
+2026-11-29T14:22:07.6368151Z   fetch-depth: 1
+2026-11-29T14:22:07.6368313Z   fetch-tags: false
+2026-11-29T14:22:07.6368480Z   show-progress: true
+2026-11-29T14:22:07.6368651Z   lfs: false
+2026-11-29T14:22:07.6368808Z   submodules: false
+2026-11-29T14:22:07.6368991Z   set-safe-directory: true
+2026-11-29T14:22:07.6369324Z ##[endgroup]
+2026-11-29T14:22:07.6418845Z ##[command]/usr/bin/docker exec  3ca441ce2428f6ac8f5921bbd74101872b5cbebe16035a3e8e8d87cc319cc440 sh -c "cat /etc/*release | grep ^ID"
+2026-11-29T14:22:11.3352568Z Syncing repository: andriuss25/Barbershop
+2026-11-29T14:22:11.3354121Z ##[group]Getting Git version info
+2026-11-29T14:22:11.3354545Z Working directory is '/__w/Barbershop/Barbershop'
+2026-11-29T14:22:11.3355201Z [command]/usr/bin/git version
+2026-11-29T14:22:11.3688205Z git version 2.52.0
+2026-11-29T14:22:11.3823081Z ##[endgroup]
+2026-11-29T14:22:11.3885731Z Temporarily overriding HOME='/__w/_temp/6686d256-0616-4314-8ecc-daa2dcbe691d' before making global git config changes
+2026-11-29T14:22:11.3886351Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T14:22:11.3926532Z [command]/usr/bin/git config --global --add safe.directory /__w/Barbershop/Barbershop
+2026-11-29T14:22:11.3963187Z Deleting the contents of '/__w/Barbershop/Barbershop'
+2026-11-29T14:22:11.3971583Z ##[group]Initializing the repository
+2026-11-29T14:22:11.3975998Z [command]/usr/bin/git init /__w/Barbershop/Barbershop
+2026-11-29T14:22:11.4032835Z Initialized empty Git repository in /__w/Barbershop/Barbershop/.git/
+2026-11-29T14:22:11.4033784Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T14:22:11.4034444Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T14:22:11.4035286Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T14:22:11.4035842Z hint: call:
+2026-11-29T14:22:11.4036147Z hint:
+2026-11-29T14:22:11.4036486Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T14:22:11.4037181Z hint:
+2026-11-29T14:22:11.4038414Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T14:22:11.4039044Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T14:22:11.4039518Z hint:
+2026-11-29T14:22:11.4039771Z hint: 	git branch -m <name>
+2026-11-29T14:22:11.4040057Z hint:
+2026-11-29T14:22:11.4040455Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T14:22:11.4049134Z [command]/usr/bin/git remote add origin https://github.com/andriuss25/Barbershop
+2026-11-29T14:22:11.4108337Z ##[endgroup]
+2026-11-29T14:22:11.4108863Z ##[group]Disabling automatic garbage collection
+2026-11-29T14:22:11.4113766Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-29T14:22:11.4148953Z ##[endgroup]
+2026-11-29T14:22:11.4149606Z ##[group]Setting up auth
+2026-11-29T14:22:11.4155892Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T14:22:11.4202108Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T14:22:11.4413487Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T14:22:11.4455864Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T14:22:11.4652791Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T14:22:11.4700366Z ##[endgroup]
+2026-11-29T14:22:11.4701151Z ##[group]Fetching the repository
+2026-11-29T14:22:11.4711623Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0d1cbbc6d306ec332537ba1f4c9f4ac765d4ba06:refs/remotes/origin/nist-benchmark
+2026-11-29T14:22:11.8486318Z From https://github.com/andriuss25/Barbershop
+2026-11-29T14:22:11.8487034Z  * [new ref]         0d1cbbc6d306ec332537ba1f4c9f4ac765d4ba06 -> origin/nist-benchmark
+2026-11-29T14:22:11.8505891Z ##[endgroup]
+2026-11-29T14:22:11.8506542Z ##[group]Determining the checkout info
+2026-11-29T14:22:11.8509384Z ##[endgroup]
+2026-11-29T14:22:11.8515007Z [command]/usr/bin/git sparse-checkout disable
+2026-11-29T14:22:11.8562942Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T14:22:11.8598095Z ##[group]Checking out the ref
+2026-11-29T14:22:11.8604789Z [command]/usr/bin/git checkout --progress --force -B nist-benchmark refs/remotes/origin/nist-benchmark
+2026-11-29T14:22:11.8787774Z branch 'nist-benchmark' set up to track 'origin/nist-benchmark'.
+2026-11-29T14:22:11.8788897Z Switched to a new branch 'nist-benchmark'
+2026-11-29T14:22:11.8790844Z ##[endgroup]
+2026-11-29T14:22:11.8835366Z [command]/usr/bin/git log -1 --format=%H
+2026-11-29T14:22:11.8868270Z 0d1cbbc6d306ec332537ba1f4c9f4ac765d4ba06
