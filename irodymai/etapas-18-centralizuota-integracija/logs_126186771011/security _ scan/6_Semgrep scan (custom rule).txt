@@ -1,0 +1,44 @@
+﻿2026-12-01T13:29:25.3213259Z ##[group]Run andriuss25/php-sast-automation/.semgrep@7bd44e4c945b048f668a02d48b1718ecc0a820ce
+2026-12-01T13:29:25.3213654Z ##[endgroup]
+2026-12-01T13:29:25.3259224Z ##[start-action display=Semgrep custom scan;id=__self.__run]
+2026-12-01T13:29:25.3280928Z ##[group]Run semgrep scan --config "$GITHUB_ACTION_PATH/custom.yml" --text-output semgrep-custom.txt --json-output semgrep-custom.json --error .
+2026-12-01T13:29:25.3281672Z [36;1msemgrep scan --config "$GITHUB_ACTION_PATH/custom.yml" --text-output semgrep-custom.txt --json-output semgrep-custom.json --error .[0m
+2026-12-01T13:29:25.3283234Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T13:29:25.3283489Z ##[endgroup]
+2026-12-01T13:29:27.0107098Z                
+2026-12-01T13:29:27.0107491Z                
+2026-12-01T13:29:27.0108040Z ┌─────────────┐
+2026-12-01T13:29:27.0108327Z │ Scan Status │
+2026-12-01T13:29:27.0108585Z └─────────────┘
+2026-12-01T13:29:27.0136031Z   Scanning 17 files tracked by git with 1 Code rule:
+2026-12-01T13:29:27.0138837Z   Scanning 8 files.
+2026-12-01T13:29:27.2974980Z                   
+2026-12-01T13:29:27.2975450Z                   
+2026-12-01T13:29:27.2976342Z ┌────────────────┐
+2026-12-01T13:29:27.2997370Z │ 1 Code Finding │
+2026-12-01T13:29:27.2997735Z └────────────────┘
+2026-12-01T13:29:27.2997927Z                              
+2026-12-01T13:29:27.2998145Z     centralized-gate-test.php
+2026-12-01T13:29:27.2998833Z    ❯❯❱ __w._actions.andriuss25.php-sast-automation.7bd44e4c945b048f668a02d48b1718ecc0a820ce..semgrep.custom-request-
+2026-12-01T13:29:27.2999616Z        data-in-sql-condition                                                                                        
+2026-12-01T13:29:27.3000080Z           ❰❰ Blocking ❱❱
+2026-12-01T13:29:27.3000892Z           Naudotojo duomenys ($_GET/$_POST) jungiami į SQL sąlygą be parametrizavimo. Naudokite paruoštas
+2026-12-01T13:29:27.3001673Z           užklausas su parametrais (?).                                                                  
+2026-12-01T13:29:27.3002196Z                                                                                                          
+2026-12-01T13:29:27.3002664Z             3┆ $where[] = "id = '" . $_GET['id'] . "'";
+2026-12-01T13:29:27.3002825Z 
+2026-12-01T13:29:27.3041318Z                 
+2026-12-01T13:29:27.3041666Z                 
+2026-12-01T13:29:27.3041924Z ┌──────────────┐
+2026-12-01T13:29:27.3042107Z │ Scan Summary │
+2026-12-01T13:29:27.3042311Z └──────────────┘
+2026-12-01T13:29:27.3042516Z ✅ Scan completed successfully.
+2026-12-01T13:29:27.3042775Z  • Findings: 1 (1 blocking)
+2026-12-01T13:29:27.3042988Z  • Rules run: 1
+2026-12-01T13:29:27.3043174Z  • Targets scanned: 8
+2026-12-01T13:29:27.3043385Z  • Parsed lines: ~100.0%
+2026-12-01T13:29:27.3043631Z  • Scan was limited to files tracked by git
+2026-12-01T13:29:27.3044033Z  • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+2026-12-01T13:29:27.3044386Z Ran 1 rule on 8 files: 1 finding.
+2026-12-01T13:29:27.5460915Z ##[error]Process completed with exit code 1.
+2026-12-01T13:29:27.5472383Z ##[end-action id=__self.__run;outcome=failure;conclusion=failure;duration_ms=2221]

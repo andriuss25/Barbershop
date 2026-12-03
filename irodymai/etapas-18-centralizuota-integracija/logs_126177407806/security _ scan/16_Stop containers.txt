@@ -1,0 +1,6 @@
+﻿2026-12-01T13:09:56.4300433Z Stop and remove container: acef12f5544a479da28cbad5a17d505c_semgrepsemgrep11850_4e1edf
+2026-12-01T13:09:56.4304128Z ##[command]/usr/bin/docker rm --force 5caa2322363f3816d8eaec488b4ff8f352be08aff06d834f506ee9befc46d16c
+2026-12-01T13:09:56.5624814Z 5caa2322363f3816d8eaec488b4ff8f352be08aff06d834f506ee9befc46d16c
+2026-12-01T13:09:56.5651989Z Remove container network: github_network_b0b9093124254c1699c38c64e783ccab
+2026-12-01T13:09:56.5654388Z ##[command]/usr/bin/docker network rm github_network_b0b9093124254c1699c38c64e783ccab
+2026-12-01T13:09:56.6147860Z github_network_b0b9093124254c1699c38c64e783ccab

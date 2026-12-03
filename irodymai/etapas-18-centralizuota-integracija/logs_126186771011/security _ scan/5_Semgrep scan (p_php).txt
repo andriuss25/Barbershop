@@ -1,0 +1,30 @@
+﻿2026-12-01T13:29:22.7552556Z ##[group]Run semgrep scan --config p/php --severity ERROR --text-output semgrep-php.txt --json-output semgrep-php.json --error .
+2026-12-01T13:29:22.7553368Z [36;1msemgrep scan --config p/php --severity ERROR --text-output semgrep-php.txt --json-output semgrep-php.json --error .[0m
+2026-12-01T13:29:22.7553910Z shell: sh -e {0}
+2026-12-01T13:29:22.7554092Z ##[endgroup]
+2026-12-01T13:29:24.5334544Z                
+2026-12-01T13:29:24.5334970Z                
+2026-12-01T13:29:24.5335790Z ┌─────────────┐
+2026-12-01T13:29:24.5336096Z │ Scan Status │
+2026-12-01T13:29:24.5336386Z └─────────────┘
+2026-12-01T13:29:24.5336729Z   Scanning 15 files tracked by git with 10 Code rules:
+2026-12-01T13:29:24.5340487Z   Scanning 8 files with 10 php rules.
+2026-12-01T13:29:24.8461114Z                 
+2026-12-01T13:29:24.8461496Z                 
+2026-12-01T13:29:24.8461909Z ┌──────────────┐
+2026-12-01T13:29:24.8462114Z │ Scan Summary │
+2026-12-01T13:29:24.8462312Z └──────────────┘
+2026-12-01T13:29:24.8462531Z ✅ Scan completed successfully.
+2026-12-01T13:29:24.8462908Z  • Findings: 0 (0 blocking)
+2026-12-01T13:29:24.8463141Z  • Rules run: 10
+2026-12-01T13:29:24.8463335Z  • Targets scanned: 8
+2026-12-01T13:29:24.8463543Z  • Parsed lines: ~100.0%
+2026-12-01T13:29:24.8463783Z  • Scan was limited to files tracked by git
+2026-12-01T13:29:24.8464194Z  • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+2026-12-01T13:29:24.8464558Z Ran 10 rules on 8 files: 0 findings.
+2026-12-01T13:29:24.8464936Z (need more rules? `semgrep login` for additional free Semgrep Registry rules)
+2026-12-01T13:29:24.8465339Z 
+2026-12-01T13:29:24.8466712Z 
+2026-12-01T13:29:24.8467036Z A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+2026-12-01T13:29:24.8501779Z If Semgrep missed a finding, please send us feedback to let us know!
+2026-12-01T13:29:24.8502371Z See https://semgrep.dev/docs/reporting-false-negatives/

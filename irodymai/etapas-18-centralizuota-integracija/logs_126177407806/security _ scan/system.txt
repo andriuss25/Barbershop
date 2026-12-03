@@ -1,0 +1,14 @@
+2026-12-01T13:09:26.1440000Z Requested labels: ubuntu-latest
+2026-12-01T13:09:26.1440000Z Job defined at: andriuss25/php-sast-automation/.github/workflows/security.yml@refs/heads/main
+2026-12-01T13:09:26.1440000Z Reusable workflow chain:
+2026-12-01T13:09:26.1440000Z andriuss25/Barbershop/.github/workflows/centralized-security.yml@refs/heads/main (cb429e761e22ba6cd4eba3c4ae123d03fc00eea9)
+2026-12-01T13:09:26.1440000Z -> andriuss25/php-sast-automation/.github/workflows/security.yml@refs/heads/main (7bd44e4c945b048f668a02d48b1718ecc0a820ce)
+2026-12-01T13:09:26.1440000Z Waiting for a runner to pick up this job...
+2026-12-01T13:09:26.1420000Z Evaluating security.if
+2026-12-01T13:09:26.1420000Z Evaluating: success()
+2026-12-01T13:09:26.1420000Z Result: true
+2026-12-01T13:09:26.1420000Z Evaluating security.scan.if
+2026-12-01T13:09:26.1420000Z Evaluating: success()
+2026-12-01T13:09:26.1420000Z Result: true
+2026-12-01T13:09:26.3060000Z Job is waiting for a hosted runner to come online.
+2026-12-01T13:09:26.3080000Z Job is about to start running on the hosted runner: GitHub Actions 1000000069

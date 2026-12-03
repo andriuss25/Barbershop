@@ -1,0 +1,14 @@
+                  
+                  
+┌────────────────┐
+│ 1 Code Finding │
+└────────────────┘
+                             
+    centralized-gate-test.php
+   ❯❯❱ __w._actions.andriuss25.php-sast-automation.7bd44e4c945b048f668a02d48b1718ecc0a820ce..semgrep.custom-request-
+       data-in-sql-condition                                                                                        
+          ❰❰ Blocking ❱❱
+          Naudotojo duomenys ($_GET/$_POST) jungiami į SQL sąlygą be parametrizavimo. Naudokite paruoštas
+          užklausas su parametrais (?).                                                                  
+                                                                                                         
+            3┆ $where[] = "id = '" . $_GET['id'] . "'";

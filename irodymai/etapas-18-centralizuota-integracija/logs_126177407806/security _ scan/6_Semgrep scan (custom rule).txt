@@ -1,0 +1,32 @@
+﻿2026-12-01T13:09:50.2481111Z ##[group]Run andriuss25/php-sast-automation/.semgrep@7bd44e4c945b048f668a02d48b1718ecc0a820ce
+2026-12-01T13:09:50.2481391Z ##[endgroup]
+2026-12-01T13:09:50.2516077Z ##[start-action display=Semgrep custom scan;id=__self.__run]
+2026-12-01T13:09:50.2532079Z ##[group]Run semgrep scan --config "$GITHUB_ACTION_PATH/custom.yml" --text-output semgrep-custom.txt --json-output semgrep-custom.json --error .
+2026-12-01T13:09:50.2532619Z [36;1msemgrep scan --config "$GITHUB_ACTION_PATH/custom.yml" --text-output semgrep-custom.txt --json-output semgrep-custom.json --error .[0m
+2026-12-01T13:09:50.2533968Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-01T13:09:50.2534141Z ##[endgroup]
+2026-12-01T13:09:51.4541906Z                
+2026-12-01T13:09:51.4542103Z                
+2026-12-01T13:09:51.4542567Z ┌─────────────┐
+2026-12-01T13:09:51.4542772Z │ Scan Status │
+2026-12-01T13:09:51.4542980Z └─────────────┘
+2026-12-01T13:09:51.4543453Z   Scanning 16 files tracked by git with 1 Code rule:
+2026-12-01T13:09:51.4544983Z   Scanning 7 files.
+2026-12-01T13:09:51.6823239Z                 
+2026-12-01T13:09:51.6823521Z                 
+2026-12-01T13:09:51.6823940Z ┌──────────────┐
+2026-12-01T13:09:51.6824180Z │ Scan Summary │
+2026-12-01T13:09:51.6824366Z └──────────────┘
+2026-12-01T13:09:51.6824573Z ✅ Scan completed successfully.
+2026-12-01T13:09:51.6824826Z  • Findings: 0 (0 blocking)
+2026-12-01T13:09:51.6825028Z  • Rules run: 1
+2026-12-01T13:09:51.6825213Z  • Targets scanned: 7
+2026-12-01T13:09:51.6825419Z  • Parsed lines: ~100.0%
+2026-12-01T13:09:51.6825654Z  • Scan was limited to files tracked by git
+2026-12-01T13:09:51.6826056Z  • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+2026-12-01T13:09:51.6826391Z Ran 1 rule on 7 files: 0 findings.
+2026-12-01T13:09:51.6830117Z 
+2026-12-01T13:09:51.6830401Z A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+2026-12-01T13:09:51.6833751Z If Semgrep missed a finding, please send us feedback to let us know!
+2026-12-01T13:09:51.6834165Z See https://semgrep.dev/docs/reporting-false-negatives/
+2026-12-01T13:09:51.8355933Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=1583]

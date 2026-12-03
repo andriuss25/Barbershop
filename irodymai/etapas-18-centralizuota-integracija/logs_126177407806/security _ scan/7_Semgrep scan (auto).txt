@@ -1,0 +1,37 @@
+﻿2026-12-01T13:09:51.8381180Z ##[group]Run semgrep scan --config auto --text-output semgrep-auto.txt .
+2026-12-01T13:09:51.8381481Z [36;1msemgrep scan --config auto --text-output semgrep-auto.txt .[0m
+2026-12-01T13:09:51.8381761Z shell: sh -e {0}
+2026-12-01T13:09:51.8381884Z ##[endgroup]
+2026-12-01T13:09:53.6069010Z                
+2026-12-01T13:09:53.6069245Z                
+2026-12-01T13:09:53.6069619Z ┌─────────────┐
+2026-12-01T13:09:53.6069753Z │ Scan Status │
+2026-12-01T13:09:53.6069886Z └─────────────┘
+2026-12-01T13:09:53.6070813Z   Scanning 18 files tracked by git with 1074 Code rules:
+2026-12-01T13:09:53.6122808Z                                                                                                                         
+2026-12-01T13:09:53.6123252Z   Language      Rules   Files          Origin      Rules                                                                
+2026-12-01T13:09:53.6123840Z  ─────────────────────────────        ───────────────────                                                               
+2026-12-01T13:09:53.6124261Z   <multilang>      47      18          Community    1074                                                                
+2026-12-01T13:09:53.6124545Z   php              38       7                                                                                           
+2026-12-01T13:09:53.6124795Z   yaml             35       3                                                                                           
+2026-12-01T13:09:53.6125037Z   json              4       2                                                                                           
+2026-12-01T13:09:53.6125275Z                                                                                                                         
+2026-12-01T13:09:54.1638483Z                 
+2026-12-01T13:09:54.1638793Z                 
+2026-12-01T13:09:54.1639232Z ┌──────────────┐
+2026-12-01T13:09:54.1660878Z │ Scan Summary │
+2026-12-01T13:09:54.1661439Z └──────────────┘
+2026-12-01T13:09:54.1661715Z ✅ Scan completed successfully.
+2026-12-01T13:09:54.1662002Z  • Findings: 0 (0 blocking)
+2026-12-01T13:09:54.1662225Z  • Rules run: 122
+2026-12-01T13:09:54.1662427Z  • Targets scanned: 18
+2026-12-01T13:09:54.1662649Z  • Parsed lines: ~100.0%
+2026-12-01T13:09:54.1662896Z  • Scan was limited to files tracked by git
+2026-12-01T13:09:54.1663334Z  • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+2026-12-01T13:09:54.1663696Z Ran 122 rules on 18 files: 0 findings.
+2026-12-01T13:09:54.1664014Z (need more rules? `semgrep login` for additional free Semgrep Registry rules)
+2026-12-01T13:09:54.1664259Z 
+2026-12-01T13:09:54.1664290Z 
+2026-12-01T13:09:54.1664479Z A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+2026-12-01T13:09:54.1664877Z If Semgrep missed a finding, please send us feedback to let us know!
+2026-12-01T13:09:54.1665225Z See https://semgrep.dev/docs/reporting-false-negatives/

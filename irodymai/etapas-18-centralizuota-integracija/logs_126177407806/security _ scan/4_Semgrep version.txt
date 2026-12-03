@@ -1,0 +1,7 @@
+﻿2026-12-01T13:09:47.0729976Z ##[group]Run semgrep --version
+2026-12-01T13:09:47.0730180Z [36;1msemgrep --version[0m
+2026-12-01T13:09:47.0732378Z shell: sh -e {0}
+2026-12-01T13:09:47.0732509Z ##[endgroup]
+2026-12-01T13:09:48.0583067Z 1.185.0
+2026-12-01T13:09:48.1300428Z 
+2026-12-01T13:09:48.1300718Z A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
