@@ -2,7 +2,7 @@
 
 Kursinis darbas: „PHP žiniatinklio aplikacijos statinės saugumo analizės automatizavimas CI procese ir papildymas individualia taisykle“ (Kauno kolegija, 2026).
 
-Šiame aplanke saugomi originalūs testavimo įrodymai: Semgrep JSON ir TXT ataskaitos, GitHub Actions vykdymo žurnalai ir ekrano kopijos. Failų turinys nekeistas, pervadinti tik etapų aplankai. Etapų numeriai sutampa su kursinio darbo numeracija (6 priedas).
+Šiame aplanke saugomi originalūs testavimo įrodymai: Semgrep JSON ir TXT ataskaitos, GitHub Actions vykdymo žurnalai ir ekrano kopijos. Failų turinys nekeistas, pervadinti tik etapų aplankai. Etapų numeriai sutampa su kursinio darbo numeracija (4 priedas).
 
 Susijusios saugyklos:
 
